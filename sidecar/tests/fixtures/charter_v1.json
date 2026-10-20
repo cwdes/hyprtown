@@ -1,0 +1,94 @@
+{
+  "schema_version": 1,
+  "_comment": "Edited only by you. The sidecar gives a contractor a tool only if it holds the capability here. 'allow' acts on its own; 'ask' needs your approval every time. org: who reports to whom; 'you' is the user. A line grants nothing.",
+  "capabilities": [
+    {
+      "id": "memory.notebook",
+      "label": "Private memory notebook",
+      "summary": "Keeps notes about you between sessions. Only this contractor reads them; you can edit them in ~/.agent-agora.",
+      "status": "active"
+    },
+    {
+      "id": "contractors.create",
+      "label": "Create contractors",
+      "summary": "Drafts a new contractor: name, role, persona and capabilities. Nothing exists until you approve that exact draft.",
+      "status": "active"
+    },
+    {
+      "id": "world.change",
+      "label": "Change the world",
+      "summary": "Proposes a task; once you approve it, leads helpers who edit a private copy of the world's code (world modules, costumes, runtime behaviors such as doors, shaders, docs) on its own branch, bakes and tests it in a sandbox, and asks you to review the change before anything merges.",
+      "status": "active"
+    },
+    {
+      "id": "agora.status",
+      "label": "Knows the agora",
+      "summary": "Sees the agora's structure, read-only: who the contractors are and what each may do, the work under way and how it went, what waits for you, letter titles and today's spend. Never anyone's conversations or notebooks, nor the text of letters.",
+      "status": "active"
+    },
+    {
+      "id": "user.notify",
+      "label": "Message your phone",
+      "summary": "Sends you short messages on Telegram about what needs you while you're away from the world (who asks for what, budgets, results), and passes on your Approve and Reject presses. Never your conversations, code or files. The Agora server writes them from templates, in Genesis' name; anything a model wrote is marked as such. When you text Genesis there, it answers as itself, so that conversation crosses Telegram's servers: model replies, under a daily cap.",
+      "status": "active"
+    },
+    {
+      "id": "mail.read",
+      "label": "Read email",
+      "summary": "Reads the Gmail inbox you set up (senders, subjects, a short snippet; never attachments) to sort new mail into important, can wait and promotions, tells Genesis about important mail and writes you a daily summary. Read-only: cannot send, delete or change anything.",
+      "status": "active"
+    },
+    {
+      "id": "mail.tidy",
+      "label": "Tidy your inbox",
+      "summary": "Archives mail and unsubscribes from mailing lists (one-click only), only the exact batch you approve. Never deletes anything and never sends email.",
+      "status": "active"
+    },
+    {
+      "id": "genesis.ask",
+      "label": "Ask Genesis for help",
+      "summary": "Asks Genesis, up the org chart, about something only you can settle; Genesis answers (asking another of its reports first when one may know, never reading your mail for it), brings it to you, or says to use best judgment. Builder asks during an approved task (its run waits, spending nothing); for the Correspondent the Agora server asks when Gmail refuses its password. Never approves anything.",
+      "status": "active"
+    },
+    {
+      "id": "contractors.ask",
+      "label": "Ask contractors for work",
+      "summary": "Asks a contractor that reports to it to propose work for you, as that contractor's own request: it waits for your approval like any other (the charter can never start it on its own) and counts against that contractor's limits. For now only Builder can be asked. Cannot approve, start or steer anything.",
+      "status": "active"
+    },
+    {
+      "id": "github.publish",
+      "label": "Publish to GitHub",
+      "summary": "After you merge its change, the Agora server asks you whether to push it to GitHub (fast-forward only, exactly the commits shown, with your own git login), or to merge GitHub's newer changes first. Every push and every merge waits for your OK.",
+      "status": "active"
+    },
+    {
+      "id": "mail.brief",
+      "label": "Today's important mail",
+      "summary": "Reads the senders' names, subjects and times of today's important mail from the Correspondent's desk, and the day's counts, when you ask. Never bodies, snippets, addresses or attachments. A message in which it read them can't change its notes or ask for work; ask again in your next message.",
+      "status": "active"
+    },
+    {
+      "id": "contractors.talk",
+      "label": "Talk with contractors",
+      "summary": "Asks a contractor that reports to it a question for you. That contractor answers from what it knows of you (its notebook and its recent conversation with you, in its own words, never the conversation itself) and from what its own grants let it read, using read-only tools only; nothing can be changed, started or approved this way. Each answer is a model call, paid for like a conversation; asked while Genesis answers another contractor's question, it comes out of Genesis' own daily budget instead. A message in which it asked can't change its notes or ask for work; ask again in your next message.",
+      "status": "active"
+    },
+    {
+      "id": "world.explain",
+      "label": "Explain on its table",
+      "summary": "Answers a question by making an object on its own table in the world (bars or tokens) and talking you through it. It chooses only the kind and which records; the Agora server fills every number from those records and never shows one the model typed, and each record it may name needs a grant it already holds (agora.status for spend, tasks and requests; mail.read or mail.brief for the mail desk's counts). Nothing is changed, sent or started.",
+      "status": "active"
+    }
+  ],
+  "grants": {
+    "genesis": {"memory.notebook": "allow", "contractors.create": "ask", "agora.status": "allow", "user.notify": "allow", "contractors.ask": "allow", "mail.brief": "allow",
+                "contractors.talk": "allow", "world.explain": "allow"},
+    "builder": {"memory.notebook": "allow", "world.change": "ask", "genesis.ask": "allow", "github.publish": "ask"},
+    "correspondent": {"memory.notebook": "allow", "mail.read": "allow", "mail.tidy": "ask", "genesis.ask": "allow"}
+  },
+  "org": {"genesis": "you", "builder": "genesis", "correspondent": "genesis", "lab": "genesis"},
+  "delegation": {
+    "contractors.create": {"may_grant": ["memory.notebook"]}
+  }
+}

@@ -1,0 +1,9 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" uid="uid://2xquw8j61x2j" path="res://scripts/world.gd" id="1_world"]
+[ext_resource type="PackedScene" path="res://scenes/nordic_environment.scn" id="2_environment"]
+
+[node name="Agora" type="Node3D"]
+script = ExtResource("1_world")
+
+[node name="Environment" parent="." instance=ExtResource("2_environment")]

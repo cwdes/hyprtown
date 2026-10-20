@@ -1,0 +1,4 @@
+station,region,flagged,share,most_common_check
+"Station 07 (sample)","North (sample)",41,0.031,repeated value
+"Station 12 (sample)","Coast (sample)",22,0.016,out of range
+"Station 03 (sample)","Hills (sample)",15,0.011,gap filled with zeros

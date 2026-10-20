@@ -1,0 +1,169 @@
+{
+  "_comment": "Each agent's voice (DECISIONS 97): a natural Kokoro base voice and a subtle synthetic treatment (sidecar/agora_sidecar/voice/dsp.py says what each stage does). Edit freely and re-render the samples with `uv run --project sidecar python tools/voice_samples.py`; the Agora server reads this file on every reply, so a change is heard on the next one. `voice` is a Kokoro voice, or `mix` a blend of several ({name: weight}); `lang` en-us or en-gb; `speed` 1.0 is Kokoro's own pace; `volume` 0..1 is how loud it plays in the world; `cloud_voice` is the OpenAI voice used when Cloud is chosen; `alternates` are the other base voices the samples render, to choose from.",
+  "agents": {
+    "genesis": {
+      "about": "Calm, older, measured.",
+      "voice": "bm_george",
+      "lang": "en-gb",
+      "speed": 0.92,
+      "volume": 1.0,
+      "cloud_voice": "onyx",
+      "alternates": ["bm_fable", "am_onyx"],
+      "treatment": {
+        "flatten": 0.45, "quantize": 0.3, "formant": 0.97,
+        "ring": {"hz": 70, "mix": 0.05},
+        "comb": {"ms": 5.0, "feedback": 0.3, "mix": 0.12},
+        "sheen": 1.5,
+        "band": {"low": 90, "high": 9000},
+        "reverb": {"mix": 0.12, "ms": 220}
+      }
+    },
+    "builder": {
+      "about": "Practical, warm.",
+      "voice": "am_michael",
+      "lang": "en-us",
+      "speed": 1.0,
+      "volume": 1.0,
+      "cloud_voice": "ash",
+      "alternates": ["am_fenrir", "af_heart"],
+      "treatment": {
+        "flatten": 0.3, "quantize": 0.2, "formant": 1.02,
+        "ring": {"hz": 95, "mix": 0.04},
+        "comb": {"ms": 3.6, "feedback": 0.3, "mix": 0.1},
+        "sheen": 1.5,
+        "band": {"low": 100, "high": 8500},
+        "reverb": {"mix": 0.08, "ms": 150}
+      }
+    },
+    "correspondent": {
+      "about": "The Mailman: brisk, light.",
+      "voice": "am_puck",
+      "lang": "en-us",
+      "speed": 1.08,
+      "volume": 1.0,
+      "cloud_voice": "fable",
+      "alternates": ["bm_lewis", "af_nova"],
+      "treatment": {
+        "flatten": 0.35, "quantize": 0.3, "formant": 1.05,
+        "ring": {"hz": 110, "mix": 0.05},
+        "comb": {"ms": 2.8, "feedback": 0.3, "mix": 0.12},
+        "sheen": 2.5,
+        "band": {"low": 140, "high": 9500},
+        "reverb": {"mix": 0.06, "ms": 140}
+      }
+    },
+    "lab": {
+      "about": "The Analyst: dry, exact, unhurried.",
+      "voice": "am_adam",
+      "lang": "en-us",
+      "speed": 0.96,
+      "volume": 1.0,
+      "cloud_voice": "echo",
+      "alternates": ["am_eric", "bm_daniel"],
+      "treatment": {
+        "flatten": 0.35, "quantize": 0.25, "formant": 0.98,
+        "ring": {"hz": 75, "mix": 0.04},
+        "comb": {"ms": 4.6, "feedback": 0.3, "mix": 0.1},
+        "sheen": 1.6,
+        "band": {"low": 90, "high": 9000},
+        "reverb": {"mix": 0.1, "ms": 200}
+      }
+    },
+    "council.chair": {
+      "about": "The council's chair (DECISIONS 189): a moderator, neutral and brief.",
+      "voice": "bf_alice", "lang": "en-gb", "speed": 1.02, "volume": 0.9, "cloud_voice": "sage",
+      "treatment": {"flatten": 0.3, "quantize": 0.2, "formant": 1.0, "sheen": 1.2, "band": {"low": 110, "high": 9000},
+                    "reverb": {"mix": 0.14, "ms": 260}}
+    },
+    "council.plato": {
+      "about": "Plato: a dry, unhurried Athenian; questions more than pronouncements.",
+      "voice": "bm_fable", "lang": "en-gb", "speed": 0.95, "volume": 1.0, "cloud_voice": "fable",
+      "treatment": {"flatten": 0.25, "quantize": 0.15, "formant": 0.99, "sheen": 1.0, "band": {"low": 90, "high": 9000},
+                    "reverb": {"mix": 0.14, "ms": 260}}
+    },
+    "council.aristotle": {
+      "about": "Aristotle: orderly, precise, a lecturer's cadence.",
+      "voice": "bm_lewis", "lang": "en-gb", "speed": 0.98, "volume": 1.0, "cloud_voice": "echo",
+      "treatment": {"flatten": 0.25, "quantize": 0.15, "formant": 1.0, "sheen": 1.0, "band": {"low": 90, "high": 9000},
+                    "reverb": {"mix": 0.14, "ms": 260}}
+    },
+    "council.nietzsche": {
+      "about": "Nietzsche: quick, sharp, ironic.",
+      "voice": "bm_daniel", "lang": "en-gb", "speed": 1.04, "volume": 1.0, "cloud_voice": "ash",
+      "treatment": {"flatten": 0.25, "quantize": 0.15, "formant": 1.01, "sheen": 1.0, "band": {"low": 100, "high": 9000},
+                    "reverb": {"mix": 0.14, "ms": 260}}
+    },
+    "council.grant": {
+      "about": "Grant: plain, low, few words.",
+      "voice": "am_onyx", "lang": "en-us", "speed": 0.94, "volume": 1.0, "cloud_voice": "onyx",
+      "treatment": {"flatten": 0.25, "quantize": 0.15, "formant": 0.98, "sheen": 1.0, "band": {"low": 80, "high": 8500},
+                    "reverb": {"mix": 0.14, "ms": 260}}
+    },
+    "council.rockefeller": {
+      "about": "Rockefeller: quiet, slow, exact.",
+      "voice": "am_eric", "lang": "en-us", "speed": 0.9, "volume": 1.0, "cloud_voice": "alloy",
+      "treatment": {"flatten": 0.25, "quantize": 0.15, "formant": 0.99, "sheen": 1.0, "band": {"low": 90, "high": 8500},
+                    "reverb": {"mix": 0.14, "ms": 260}}
+    },
+    "council.thucydides": {
+      "about": "Thucydides: grave and measured.",
+      "voice": "bm_george", "lang": "en-gb", "speed": 0.9, "volume": 1.0, "cloud_voice": "verse",
+      "treatment": {"flatten": 0.25, "quantize": 0.15, "formant": 0.97, "sheen": 1.0, "band": {"low": 85, "high": 8500},
+                    "reverb": {"mix": 0.16, "ms": 280}}
+    },
+    "council.machiavelli": {
+      "about": "Machiavelli: wry and quick.",
+      "voice": "am_liam", "lang": "en-us", "speed": 1.02, "volume": 1.0, "cloud_voice": "ballad",
+      "treatment": {"flatten": 0.25, "quantize": 0.15, "formant": 1.0, "sheen": 1.0, "band": {"low": 100, "high": 9000},
+                    "reverb": {"mix": 0.14, "ms": 260}}
+    },
+    "council.franklin": {
+      "about": "Franklin: genial, a little sly.",
+      "voice": "am_fenrir", "lang": "en-us", "speed": 0.98, "volume": 1.0, "cloud_voice": "echo",
+      "treatment": {"flatten": 0.25, "quantize": 0.15, "formant": 1.0, "sheen": 1.0, "band": {"low": 95, "high": 9000},
+                    "reverb": {"mix": 0.14, "ms": 260}}
+    },
+    "council.contrarian": {
+      "about": "The Contrarian, a lens (DECISIONS 195): low, deliberate, a little dry; plainly synthetic, never a likeness.",
+      "voice": "am_michael", "lang": "en-us", "speed": 0.96, "volume": 1.0, "cloud_voice": "onyx",
+      "treatment": {"flatten": 0.45, "quantize": 0.35, "formant": 1.0, "ring": {"hz": 95, "mix": 0.05}, "sheen": 1.8,
+                    "band": {"low": 120, "high": 9000}, "reverb": {"mix": 0.1, "ms": 180}}
+    },
+    "council.deployer": {
+      "about": "The Deployer, a lens (DECISIONS 195): quick, clipped, field-plain; plainly synthetic, never a likeness.",
+      "voice": "bm_george", "lang": "en-gb", "speed": 1.06, "volume": 1.0, "cloud_voice": "echo",
+      "treatment": {"flatten": 0.45, "quantize": 0.35, "formant": 1.02, "ring": {"hz": 120, "mix": 0.05}, "sheen": 1.8,
+                    "band": {"low": 130, "high": 9200}, "reverb": {"mix": 0.1, "ms": 180}}
+    },
+    "council.toolmaker": {
+      "about": "The Toolmaker, a lens (DECISIONS 195): warm, curious, an engineer's plainness; plainly synthetic, never a likeness.",
+      "voice": "am_adam", "lang": "en-us", "speed": 1.0, "volume": 1.0, "cloud_voice": "ash",
+      "treatment": {"flatten": 0.45, "quantize": 0.35, "formant": 1.01, "ring": {"hz": 105, "mix": 0.05}, "sheen": 1.8,
+                    "band": {"low": 120, "high": 9200}, "reverb": {"mix": 0.1, "ms": 180}}
+    },
+    "council.test_stand": {
+      "about": "The Test Stand, a lens: terse and numerical, plainly synthetic.",
+      "voice": "af_kore", "lang": "en-us", "speed": 1.05, "volume": 1.0, "cloud_voice": "nova",
+      "treatment": {"flatten": 0.5, "quantize": 0.4, "formant": 1.03, "ring": {"hz": 110, "mix": 0.06}, "sheen": 2.0,
+                    "band": {"low": 140, "high": 9500}, "reverb": {"mix": 0.08, "ms": 140}}
+    }
+  },
+  "created": {
+    "about": "A contractor created later takes one of these by its id, always the same one, with the shared treatment.",
+    "pool": ["am_fenrir", "bf_isabella", "am_liam", "af_sarah", "bm_daniel", "af_aoede"],
+    "lang": {"bf_isabella": "en-gb", "bm_daniel": "en-gb"},
+    "cloud_pool": ["sage", "verse", "echo", "nova", "alloy", "ballad"],
+    "treatment": {
+      "flatten": 0.35, "quantize": 0.25, "formant": 1.02,
+      "ring": {"hz": 90, "mix": 0.05},
+      "comb": {"ms": 3.9, "feedback": 0.3, "mix": 0.11},
+      "sheen": 1.5,
+      "band": {"low": 110, "high": 8800},
+      "reverb": {"mix": 0.08, "ms": 160}
+    }
+  },
+  "samples": {
+    "_comment": "The two lines every sample says (tools/voice_samples.py renders them).",
+    "lines": ["Good evening. Hyprtown is quiet tonight.", "Your change is ready. Shall I merge it?"]
+  }
+}

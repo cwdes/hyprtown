@@ -1,0 +1,20 @@
+<!doctype html>
+<!-- A steady test tone for tools/screen_audio_check.gd: 440 Hz on the left channel, 660 Hz on the right, from the first
+     moment the page may play sound (the check runs the browser with autoplay allowed). -->
+<html><head><meta charset="utf-8"><title>tone</title></head>
+<body style="background:#123;color:#eee;font:40px sans-serif">tone: left 440 Hz, right 660 Hz
+<script>
+const ctx = new AudioContext();
+const merger = ctx.createChannelMerger(2);
+[440, 660].forEach((hz, ch) => {
+	const o = ctx.createOscillator();
+	const g = ctx.createGain();
+	o.frequency.value = hz;
+	g.gain.value = 0.25;
+	o.connect(g).connect(merger, 0, ch);
+	o.start();
+});
+merger.connect(ctx.destination);
+setInterval(() => { document.title = "tone " + ctx.state; }, 500);
+</script>
+</body></html>

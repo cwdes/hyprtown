@@ -1,0 +1,41 @@
+{
+  "_about": "Which Claude model each agent uses (DECISIONS 141): `chat` for its conversations with you, `background` for what it does on its own (Genesis' rounds, check-ins and supervision decisions, one agent asking another, sorting mail), and `effort` for its conversation turns. Read through models.for_agent(id, purpose) and models.effort_for(id) in sidecar/agora_sidecar/models.py. An agent not listed under `agents` takes `desks` when it is a project desk's agent (Opus 5.5 to plan its work with you, DECISIONS 216), else `default` (a contractor Genesis drafts). `claude_code`: the model Claude Code runs a task on (its CLI alias). A project desk's runs (the Lab's too) use its registry entry's limits.model, one place per desk; a new entry that names none gets `desks` (Opus 5.5). The Mason's go by the kind of work: Sonnet for analysis, write-ups and docs, Opus for substantial code; any run after a failed one goes on `after_failure` (models.claude_code_model). These are the defaults; your changes from About live in ~/.agent-agora/models.json (chat and background only). A model is not a permission: nothing here is in the charter.",
+  "default": {
+    "chat": "claude-sonnet-5-5",
+    "background": "claude-haiku-5-5",
+    "effort": "medium"
+  },
+  "agents": {
+    "genesis": {
+      "chat": "claude-sonnet-5-5",
+      "effort": "medium"
+    },
+    "builder": {
+      "chat": "claude-sonnet-5-5",
+      "effort": "medium"
+    },
+    "correspondent": {
+      "chat": "claude-haiku-5-5",
+      "effort": "low"
+    },
+    "lab": {
+      "chat": "claude-sonnet-5-5",
+      "effort": "medium"
+    }
+  },
+  "desks": {
+    "chat": "claude-opus-5-5",
+    "effort": "medium"
+  },
+  "claude_code": {
+    "work": {"analysis": "sonnet", "docs": "sonnet", "code": "opus"},
+    "agents": {"builder": "code"},
+    "desks": "opus",
+    "after_failure": "opus"
+  },
+  "choices": [
+    {"id": "claude-opus-5-5", "label": "Opus 5.5"},
+    {"id": "claude-sonnet-5-5", "label": "Sonnet 5.5"},
+    {"id": "claude-haiku-5-5", "label": "Haiku 5.5"}
+  ]
+}

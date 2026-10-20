@@ -1,0 +1,15 @@
+{
+  "schema_version": 3,
+  "world_id": "agora-local",
+  "places": [
+    {"id": "genesis-pavilion", "name": "Genesis", "accent": "b8a45e"},
+    {"id": "world-workshop", "name": "Construction", "accent": "7e4521", "workbenches": 3},
+    {"id": "correspondence", "name": "Correspondence", "accent": "375273"}
+  ],
+  "contractors": [
+    {"id": "genesis", "name": "Genesis", "home_place_id": "genesis-pavilion", "accent": "b8a45e", "style": "mantle", "role": "World organizer", "description": "Helps decide which contractors should exist and drafts new ones for your approval. Cannot read other contractors' conversations or notebooks."},
+    {"id": "builder", "name": "Mason", "home_place_id": "world-workshop", "accent": "7e4521", "style": "tools", "role": "Construction agency", "description": "Builds this world with a crew of helpers. Proposes tasks and leads the crew as they change its code on a private branch. A change whose checks all pass and that changes nothing an existing test checks goes in on its own, with before-and-after pictures and Undo; anything else waits for your review."},
+    {"id": "correspondent", "name": "Mailman", "home_place_id": "correspondence", "accent": "375273", "style": "satchel", "role": "Correspondence contractor", "description": "Someone to talk to about your day, plans and life admin. Keeps your Gmail sorted, read-only, proposes tidy-ups only you can approve, and tracks your public-records requests."},
+    {"id": "lab", "name": "Analyst", "home_place_id": "lab", "accent": "702b28", "style": "", "role": "Lab lead", "description": "Works on your private data project (~/Projects/data-project) with your own Claude Code: proposes tasks you approve, keeps the Project Lab's dashboards and its pin board from the project's real data, and tracks your records requests. Every claim sourced; a flag is never a finding. Never contacts anyone or publishes.", "appears": "with_charter"}
+  ]
+}

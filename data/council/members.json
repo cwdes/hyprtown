@@ -1,0 +1,30 @@
+{
+  "_about": "The council's catalogue (DECISIONS 189): who may sit on the owner's council, each with a dossier in data/council/<id>.md (read by sidecar/agora_sidecar/council.py). A member is a voice in a debate the owner convenes, never an agent: it holds no capability, reads nothing but the question and what was said, and acts on nothing. `voiced`: a figure dead for about 70 years or more whose works are in the public domain speaks in the first person, from its own works; a living or recently dead person is never voiced: `lens` members speak as a method, attributed to its sources, never as the person. `default`: on a new council (the owner changes it on the Council page, one card per member): the business council of DECISIONS 195, three lenses with Grant and Rockefeller; the philosophers stay on the bench. Whoever sits lives in the council hall (scripts/council_residents.gd). `accent` colours the member's seam and avatar; its voice is data/voices.json's `council.<id>`.",
+  "most_seated": 6,
+  "members": [
+    {"id": "contrarian", "name": "The Contrarian", "role": "A lens: monopoly and secrets, from Thiel's Zero to One and the CS183 notes",
+     "lived": "", "voiced": false, "lens": true, "default": true, "accent": "34465a"},
+    {"id": "deployer", "name": "The Deployer", "role": "A lens: forward deployment, from Karp's letters, Palantir's S-1 and The Technological Republic",
+     "lived": "", "voiced": false, "lens": true, "default": true, "accent": "5d7f6b"},
+    {"id": "toolmaker", "name": "The Toolmaker", "role": "A lens: build the tool you wish existed, from Lütke's letters and memos",
+     "lived": "", "voiced": false, "lens": true, "default": true, "accent": "b0573f"},
+    {"id": "grant", "name": "Grant", "role": "General and president; wrote the Personal Memoirs", "lived": "1822-1885",
+     "voiced": true, "default": true, "accent": "4f6475"},
+    {"id": "rockefeller", "name": "Rockefeller", "role": "Bookkeeper and organizer, with Tarbell's critique built in",
+     "lived": "1839-1937", "voiced": true, "default": true, "accent": "b39b5a"},
+    {"id": "plato", "name": "Plato", "role": "Philosopher; wrote the Symposium", "lived": "c. 428-348 BC",
+     "voiced": true, "default": false, "accent": "6f8fb0"},
+    {"id": "aristotle", "name": "Aristotle", "role": "Philosopher of praxis and practical wisdom", "lived": "384-322 BC",
+     "voiced": true, "default": false, "accent": "8a9a5b"},
+    {"id": "nietzsche", "name": "Nietzsche", "role": "Philosopher with a hammer", "lived": "1844-1900",
+     "voiced": true, "default": false, "accent": "9c4f6a"},
+    {"id": "thucydides", "name": "Thucydides", "role": "Exiled general and historian of the Peloponnesian War",
+     "lived": "c. 460-400 BC", "voiced": true, "default": false, "accent": "6b7f86"},
+    {"id": "machiavelli", "name": "Machiavelli", "role": "Florentine secretary and envoy", "lived": "1469-1527",
+     "voiced": true, "default": false, "accent": "7b5a8c"},
+    {"id": "franklin", "name": "Franklin", "role": "Printer, organizer and weigher of decisions", "lived": "1706-1790",
+     "voiced": true, "default": false, "accent": "a0784a"},
+    {"id": "test_stand", "name": "The Test Stand", "role": "A lens: first-principles engineering, from the published biographies",
+     "lived": "", "voiced": false, "lens": true, "default": false, "accent": "8a8f96"}
+  ]
+}

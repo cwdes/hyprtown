@@ -1,0 +1,31 @@
+<!doctype html>
+<!-- The world browser's tone page (tools/screen_hd.gd, DECISIONS 106): sixteen greys from black to white and six
+     colours, in a grid of large patches, to measure what the room's light and grade make of a page's colours. -->
+<html>
+<head>
+<meta charset="utf-8">
+<title>ramp</title>
+<style>
+	html, body { margin: 0; height: 100%; background: #000; overflow: hidden; }
+	#grid { display: grid; grid-template-columns: repeat(8, 1fr); grid-template-rows: repeat(3, 1fr); width: 100vw; height: 100vh; }
+</style>
+</head>
+<body>
+<div id="grid"></div>
+<script>
+const cells = [];
+for (let i = 0; i < 16; i++) {
+	const v = Math.round(i * 255 / 15);
+	cells.push(`rgb(${v},${v},${v})`);
+}
+for (const c of ["#ff0000", "#00ff00", "#0000ff", "#d0312d", "#3a8f3a", "#2f6fa8", "#e8b923", "#fbfaf7"]) cells.push(c);
+const grid = document.getElementById("grid");
+for (const c of cells) {
+	const d = document.createElement("div");
+	d.style.background = c;
+	grid.appendChild(d);
+}
+document.title = JSON.stringify({ w: innerWidth, h: innerHeight, dpr: devicePixelRatio, cells });
+</script>
+</body>
+</html>

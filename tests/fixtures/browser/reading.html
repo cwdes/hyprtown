@@ -1,0 +1,74 @@
+<!doctype html>
+<!-- The world browser's sharpness page (tools/screen_hd.gd, tests/world_browser_test.gd, DECISIONS 106): body text at a
+     desktop's sizes, a fine line grid that shimmers when a texture is minified without mipmaps, colour swatches, and an
+     animation: ?anim=small spins a small mark (a page that changes a little), ?anim=full repaints the whole page every
+     frame (a video's worth of change). Its title reports the page's size in CSS pixels and the device pixel ratio. -->
+<html>
+<head>
+<meta charset="utf-8">
+<title>reading</title>
+<style>
+	html, body { margin: 0; background: #fbfaf7; color: #1d1f22; font: 16px/1.5 "DejaVu Serif", Georgia, serif; }
+	main { max-width: 760px; margin: 0 auto; padding: 32px 40px; }
+	h1 { font: 600 34px/1.2 "DejaVu Sans", sans-serif; margin: 0 0 12px; }
+	h2 { font: 600 21px/1.3 "DejaVu Sans", sans-serif; margin: 22px 0 6px; }
+	p { margin: 0 0 12px; }
+	.small { font: 13px/1.4 "DejaVu Sans", sans-serif; color: #555; }
+	#grid { position: fixed; right: 24px; top: 24px; width: 220px; height: 220px;
+		background: repeating-linear-gradient(0deg, #222 0 1px, transparent 1px 4px), repeating-linear-gradient(90deg, #222 0 1px, #fff 1px 4px); }
+	#swatches { position: fixed; right: 24px; top: 268px; display: grid; grid-template-columns: repeat(4, 52px); gap: 4px; }
+	#swatches div { height: 52px; }
+	#spin { position: fixed; left: 24px; top: 24px; width: 64px; height: 64px; border-radius: 50%;
+		border: 8px solid #c9d3dc; border-top-color: #2f6fa8; box-sizing: border-box; display: none; }
+	#full { position: fixed; inset: 0; display: none; }
+	body.small-anim #spin { display: block; animation: turn 1s linear infinite; }
+	body.full-anim #full { display: block; }
+	@keyframes turn { to { transform: rotate(360deg); } }
+</style>
+</head>
+<body>
+<div id="full"></div>
+<div id="spin"></div>
+<div id="grid"></div>
+<div id="swatches">
+	<div style="background:#000"></div><div style="background:#808080"></div><div style="background:#bcbcbc"></div><div style="background:#fff;outline:1px solid #ccc"></div>
+	<div style="background:#d0312d"></div><div style="background:#3a8f3a"></div><div style="background:#2f6fa8"></div><div style="background:#e8b923"></div>
+</div>
+<main>
+	<h1>The archipelago at dusk</h1>
+	<p class="small">A page for judging the world's screens: body text at 16 CSS pixels, captions at 13, headings at 21 and 34.</p>
+	<p>The lodge stands on the rock between the fjord and the skerries, a long concrete roof over glass that runs the
+	length of the main room. From the deck the water is grey and still, and the low islands to the west fade into the
+	haze in layers, each paler than the one before it. Inside, the oak floor is warm under the lamps.</p>
+	<h2>Reading at a distance</h2>
+	<p>A screen in a room is read the way a television is: from a sofa or a desk, a few metres off, at an angle that
+	changes as you lean back. Its picture must hold still when you do. Fine lines must not crawl, letters must not
+	sparkle at their edges, and a white page must look white rather than grey or tinted by the room.</p>
+	<p>When the picture is drawn larger than it is shown, each pixel on the window must be the average of the many page
+	pixels under it, not one of them picked at random from frame to frame; that is what a texture's mipmaps are for,
+	and what anisotropic filtering extends to a screen seen from the side.</p>
+	<h2>Numbers and small print</h2>
+	<p>0123456789 — The quick brown fox jumps over the lazy dog. Sphinx of black quartz, judge my vow. ÆØÅ æøå.</p>
+	<p class="small">Small print: 1 Il| O0 rn m cl d ; : . , ' " ( ) [ ] { } — the characters that blur together first.</p>
+	<p>Pack my box with five dozen liquor jugs. How vexingly quick daft zebras jump. The five boxing wizards jump
+	quickly. Jackdaws love my big sphinx of quartz. Waltz, bad nymph, for quick jigs vex.</p>
+</main>
+<script>
+const params = new URLSearchParams(location.search);
+const anim = params.get("anim") || "";
+if (anim === "small") document.body.classList.add("small-anim");
+if (anim === "full") {
+	document.body.classList.add("full-anim");
+	let t = 0;
+	const full = document.getElementById("full");
+	(function frame() {
+		t += 1;
+		full.style.background = `linear-gradient(${t % 360}deg, hsl(${t % 360} 60% 50%), hsl(${(t + 120) % 360} 60% 40%))`;
+		requestAnimationFrame(frame);
+	})();
+}
+document.title = JSON.stringify({ w: innerWidth, h: innerHeight, dpr: devicePixelRatio, anim });
+addEventListener("resize", () => { document.title = JSON.stringify({ w: innerWidth, h: innerHeight, dpr: devicePixelRatio, anim }); });
+</script>
+</body>
+</html>

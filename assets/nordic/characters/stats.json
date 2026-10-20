@@ -1,0 +1,242 @@
+{
+  "analyst": {
+    "crown": 1.7614,
+    "height": 1.7599,
+    "motion_scale": 1.0,
+    "seam": [
+      1.0,
+      0.18,
+      0.14
+    ],
+    "shapes": [
+      "Seated"
+    ],
+    "spine": 1.01781,
+    "triangles": 43864
+  },
+  "aristotle": {
+    "crown": 1.7214,
+    "height": 1.7199,
+    "motion_scale": 1.04,
+    "seam": [
+      0.54,
+      0.6,
+      0.36
+    ],
+    "shapes": [
+      "LiftL",
+      "LiftR",
+      "Seated",
+      "StepL",
+      "StepR"
+    ],
+    "spine": 0.8813,
+    "triangles": 58676
+  },
+  "builder": {
+    "crown": 1.8014,
+    "height": 1.7999,
+    "motion_scale": 0.98,
+    "seam": [
+      1.0,
+      0.45,
+      0.1
+    ],
+    "shapes": [
+      "LiftL",
+      "LiftR",
+      "Seated",
+      "StepL",
+      "StepR"
+    ],
+    "spine": 1.12939,
+    "triangles": 53336
+  },
+  "contrarian": {
+    "crown": 1.8014,
+    "height": 1.7999,
+    "motion_scale": 1.04,
+    "seam": [
+      0.2,
+      0.27,
+      0.35
+    ],
+    "shapes": [
+      "Seated"
+    ],
+    "spine": 1.0192,
+    "triangles": 57828
+  },
+  "correspondent": {
+    "crown": 1.7314,
+    "height": 1.7424,
+    "motion_scale": 0.99,
+    "seam": [
+      0.19,
+      0.56,
+      1.0
+    ],
+    "shapes": [
+      "LiftL",
+      "LiftR",
+      "Seated",
+      "StepL",
+      "StepR"
+    ],
+    "spine": 0.9793,
+    "triangles": 59522
+  },
+  "deployer": {
+    "crown": 1.7814,
+    "height": 1.7799,
+    "motion_scale": 1.06,
+    "seam": [
+      0.36,
+      0.5,
+      0.42
+    ],
+    "shapes": [
+      "Seated"
+    ],
+    "spine": 0.95377,
+    "triangles": 46200
+  },
+  "genesis": {
+    "crown": 2.2014,
+    "height": 2.1998,
+    "motion_scale": 1.27,
+    "seam": [
+      1.0,
+      0.82,
+      0.2
+    ],
+    "shapes": [
+      "LiftL",
+      "LiftR",
+      "Seated",
+      "StepL",
+      "StepR"
+    ],
+    "spine": 1.29458,
+    "triangles": 64726
+  },
+  "grant": {
+    "crown": 1.7314,
+    "height": 1.8298,
+    "motion_scale": 0.98,
+    "seam": [
+      0.31,
+      0.39,
+      0.46
+    ],
+    "shapes": [
+      "LiftL",
+      "LiftR",
+      "Seated",
+      "StepL",
+      "StepR"
+    ],
+    "spine": 1.01043,
+    "triangles": 54828
+  },
+  "nietzsche": {
+    "crown": 1.7314,
+    "height": 1.7299,
+    "motion_scale": 1.02,
+    "seam": [
+      0.61,
+      0.31,
+      0.42
+    ],
+    "shapes": [
+      "LiftL",
+      "LiftR",
+      "Seated",
+      "StepL",
+      "StepR"
+    ],
+    "spine": 0.92627,
+    "triangles": 52648
+  },
+  "owner": {
+    "crown": 1.7014,
+    "height": 1.6999,
+    "motion_scale": 1.06,
+    "seam": [
+      0.27,
+      0.73,
+      1.0
+    ],
+    "shapes": [
+      "Seated"
+    ],
+    "spine": 0.7872,
+    "triangles": 50944
+  },
+  "plato": {
+    "crown": 1.8014,
+    "height": 1.7999,
+    "motion_scale": 1.04,
+    "seam": [
+      0.44,
+      0.56,
+      0.69
+    ],
+    "shapes": [
+      "LiftL",
+      "LiftR",
+      "Seated",
+      "StepL",
+      "StepR"
+    ],
+    "spine": 1.00335,
+    "triangles": 58204
+  },
+  "rockefeller": {
+    "crown": 1.7814,
+    "height": 1.9126,
+    "motion_scale": 1.06,
+    "seam": [
+      0.7,
+      0.61,
+      0.35
+    ],
+    "shapes": [
+      "LiftL",
+      "LiftR",
+      "Seated",
+      "StepL",
+      "StepR"
+    ],
+    "spine": 0.94661,
+    "triangles": 62704
+  },
+  "toolmaker": {
+    "crown": 1.8214,
+    "height": 1.8199,
+    "motion_scale": 1.06,
+    "seam": [
+      0.69,
+      0.34,
+      0.25
+    ],
+    "shapes": [
+      "Seated"
+    ],
+    "spine": 1.0148,
+    "triangles": 48376
+  },
+  "townsfolk": {
+    "crown": 1.7014,
+    "height": 1.6999,
+    "motion_scale": 1.06,
+    "seam": [
+      0.55,
+      0.57,
+      0.6
+    ],
+    "shapes": [],
+    "spine": 0.7872,
+    "triangles": 32548
+  }
+}

@@ -1,0 +1,23 @@
+{
+  "_about": "Standing triggers (sidecar/agora_sidecar/triggers.py): an event that starts an agent's own job without a card, a standing order the owner sets, like cron. Each: id, event (drop.delivery, mail.match, job.finished, daily), label (when, in plain words), optional match ({agent, state} for job.finished; {at: \"HH:MM\"} for daily) and job, the template start_job takes ({case}, {agency}, {delivery}, {watch}, {job}, {date} filled from the event's record). A trigger fires only while the agent's grant for its job's work is at Do and tell me, never for anything that always asks, at most per_day trigger-started jobs per agent a day; the owner pauses one on the agent's page. A model is never what fires it, and nothing here grants anything. Your own triggers go in ~/.agent-agora/triggers.json, same shape.",
+  "per_day": 3,
+  "agents": {
+    "lab": [
+      {
+        "id": "foia_delivery",
+        "event": "drop.delivery",
+        "label": "When a records delivery reaches its drop box",
+        "job": {
+          "title": "Take in {case}",
+          "goal": "Take in {case} and cross-check it against the flagged rows; report what you find",
+          "plan": ["Take the delivery into the project", "Write the loader and run it on the real data",
+                   "Cross-check it against the flagged rows", "Report what stands out, as counts"],
+          "deliverable": "What the delivery shows against the flagged rows, as counts only",
+          "delivery": "{delivery}",
+          "work": "analysis",
+          "counts_only": true
+        }
+      }
+    ]
+  }
+}

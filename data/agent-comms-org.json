@@ -1,0 +1,218 @@
+{
+  "_comment": "Read at runtime by the Agora server (sidecar/agora_sidecar/errands.py, org_manifest.py): the places and their names, the modelled walking times between them (travel_seconds, player seconds; an errand takes that times walk_factor), the departments and their leads, each agent's department and home, and the active routes. No active route between two agents for a purpose, no errand. A route opens a walk and carries only its declared fields; it grants nothing (each agent still works under its own grants in data/charter.json).",
+  "schema_version": 1,
+  "places": [
+    {
+      "id": "lodge",
+      "name": "Home (the lodge)",
+      "island": "main island, east shelf",
+      "role": "the owner's base; needs_you cards land here"
+    },
+    {
+      "id": "genesis-pavilion",
+      "name": "Cliff house",
+      "island": "fjord cliff ledge (stair from the landing)",
+      "role": "Genesis lives here; the radio mast"
+    },
+    {
+      "id": "world-workshop",
+      "name": "The Well",
+      "island": "hall island, off the cliff",
+      "role": "the Mason's hall"
+    },
+    {
+      "id": "correspondence",
+      "name": "Post",
+      "island": "eastern skerry, with the jetty",
+      "role": "the Post"
+    },
+    {
+      "id": "plot-n1",
+      "name": "Project Lab (north plot)",
+      "island": "main island, north of the lodge",
+      "role": "the Project Lab (DECISIONS 148)"
+    },
+    {
+      "id": "plot-s1",
+      "name": "Free plot (south shore)",
+      "island": "main island, south of the lodge",
+      "role": "room to grow"
+    },
+    {
+      "id": "plot-n2",
+      "name": "Free plot (north)",
+      "island": "main island",
+      "role": "room to grow"
+    },
+    {
+      "id": "plot-s2",
+      "name": "Free plot (south)",
+      "island": "main island",
+      "role": "room to grow"
+    },
+    {
+      "id": "commons",
+      "name": "Commons (the free plots and the paths)",
+      "island": "everywhere on the ways",
+      "role": "created agents' plots; no lane"
+    }
+  ],
+  "travel_seconds": {
+    "walk_factor": 3.5,
+    "lodge|correspondence": 12.4,
+    "lodge|world-workshop": 13.2,
+    "lodge|genesis-pavilion": 29.3,
+    "world-workshop|genesis-pavilion": 26.7,
+    "correspondence|genesis-pavilion": 41.7,
+    "correspondence|world-workshop": 25.6,
+    "lodge|plot-n1": 9.5,
+    "lodge|plot-s1": 9.5,
+    "plot-n1|plot-s1": 20.0
+  },
+  "departments": [
+    {
+      "id": "home",
+      "name": "Home",
+      "tagline": "Genesis's staff: routing, briefs, reminders, unsticking",
+      "lead": "genesis",
+      "home": "genesis-pavilion"
+    },
+    {
+      "id": "workshop",
+      "name": "Construction",
+      "tagline": "Changes to this world, built and tested in a sandbox",
+      "lead": "builder",
+      "home": "world-workshop"
+    },
+    {
+      "id": "post",
+      "name": "Post",
+      "tagline": "Mail sorted, public-records requests tracked",
+      "lead": "correspondent",
+      "home": "correspondence"
+    },
+    {
+      "id": "project-lab",
+      "name": "Project Lab",
+      "tagline": "The data project: dashboards and a board from real data only",
+      "lead": "lab",
+      "home": "plot-n1"
+    }
+  ],
+  "agents": [
+    {
+      "id": "genesis",
+      "name": "Genesis",
+      "role": "Chief of staff (a scoped organizer, not a root)",
+      "department": "home",
+      "lead_of": "home",
+      "reports_to": "you",
+      "home": "genesis-pavilion"
+    },
+    {
+      "id": "builder",
+      "name": "Builder",
+      "role": "Construction agency",
+      "department": "workshop",
+      "lead_of": "workshop",
+      "reports_to": "genesis",
+      "home": "world-workshop"
+    },
+    {
+      "id": "correspondent",
+      "name": "Mailman",
+      "role": "Correspondence",
+      "department": "post",
+      "lead_of": "post",
+      "reports_to": "genesis",
+      "home": "correspondence"
+    },
+    {
+      "id": "lab",
+      "name": "Analyst",
+      "role": "Project builder for the data project",
+      "department": "project-lab",
+      "lead_of": "project-lab",
+      "reports_to": "genesis",
+      "home": "plot-n1"
+    }
+  ],
+  "routes": [
+    {
+      "id": "home-leads",
+      "from": "home",
+      "to": "*lead",
+      "purposes": [
+        "unstick"
+      ],
+      "carries": [
+        "run_id",
+        "title",
+        "failures"
+      ],
+      "status": "active"
+    },
+    {
+      "id": "post-lab-delivery",
+      "from": "post",
+      "to": "project-lab",
+      "purposes": [
+        "handoff"
+      ],
+      "carries": [
+        "handoff_id",
+        "case_id",
+        "agency",
+        "reference",
+        "rows",
+        "files"
+      ],
+      "status": "active"
+    },
+    {
+      "id": "lab-home-report",
+      "from": "project-lab",
+      "to": "home",
+      "purposes": [
+        "refer"
+      ],
+      "carries": [
+        "job_id",
+        "state",
+        "verdict",
+        "counts",
+        "next_owner_decision"
+      ],
+      "status": "active"
+    },
+    {
+      "id": "job-steps",
+      "from": "*lead",
+      "to": "*lead",
+      "purposes": [
+        "step"
+      ],
+      "carries": [
+        "job_id",
+        "step",
+        "item",
+        "entry"
+      ],
+      "status": "active"
+    },
+    {
+      "id": "board-entries",
+      "from": "*",
+      "to": "*",
+      "purposes": [
+        "board"
+      ],
+      "carries": [
+        "item",
+        "entry",
+        "kind"
+      ],
+      "status": "active"
+    }
+  ]
+}

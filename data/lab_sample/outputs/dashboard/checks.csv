@@ -1,0 +1,6 @@
+check,what_it_flags,confirmed,known,flag_rate
+out_of_range,a reading outside the gauge's physical range (sample),6,10,0.002
+repeated_value,the same non-zero value five days running (sample),4,10,0.001
+zero_fill,a gap filled with zeros (sample),3,10,0.0015
+burst,many readings in one hour (sample),2,10,0.0008
+far_from_neighbours,far from every neighbouring station (sample),5,10,0.0012

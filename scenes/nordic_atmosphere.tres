@@ -1,0 +1,87 @@
+[gd_resource type="Environment" format=3]
+
+[ext_resource type="Shader" path="res://shaders/nordic_sky.gdshader" id="1_havmk"]
+[ext_resource type="Texture2D" path="res://assets/external/polyhaven/hdris/overcast_soil_puresky_4k.hdr" id="2_0ps1w"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_ve4j1"]
+shader = ExtResource("1_havmk")
+shader_parameter/panorama = ExtResource("2_0ps1w")
+shader_parameter/panorama_amount = 1.0
+shader_parameter/panorama_turn = -0.6743489583333333
+shader_parameter/sky_tint = Color(0.76862746, 0.8156863, 0.8862745, 1)
+shader_parameter/sky_energy = 0.86
+shader_parameter/panorama_saturation = 1.0
+shader_parameter/sky_contrast = 1.6
+shader_parameter/sky_mid = 1.0
+shader_parameter/zenith_shade = 0.62
+shader_parameter/sky_fallback = null
+shader_parameter/zenith_fallback = null
+shader_parameter/haze_color = Color(0.6627451, 0.7058824, 0.7607843, 1)
+shader_parameter/haze_amount = 0.6
+shader_parameter/haze_height = null
+shader_parameter/sky_clamp = 1000.0
+shader_parameter/cloud_tone = Color(0.47843137, 0.52156866, 0.5882353, 1)
+shader_parameter/cloud_shade = 0.62
+shader_parameter/cloud_amount = 1.0
+shader_parameter/radiance_zenith = 3.0
+shader_parameter/radiance_energy = 0.58
+shader_parameter/ground_color = Color(0.3529412, 0.3529412, 0.3137255, 1)
+shader_parameter/ground_energy = 0.6
+shader_parameter/ground_blend = null
+shader_parameter/venus_toward = Vector3(0.6937855, 0, -0.62468725)
+shader_parameter/venus_color = null
+shader_parameter/venus_amount = 0.0
+shader_parameter/shadow_color = null
+shader_parameter/earth_shadow = 0.0
+
+[sub_resource type="Sky" id="Sky_eo8dd"]
+sky_material = SubResource("ShaderMaterial_ve4j1")
+process_mode = 1
+
+[resource]
+background_mode = 2
+sky = SubResource("Sky_eo8dd")
+ambient_light_source = 3
+ambient_light_color = Color(0.63529414, 0.6862745, 0.74509805, 1)
+ambient_light_energy = 0.66
+reflected_light_source = 2
+tonemap_mode = 4
+tonemap_agx_white = 6.0
+tonemap_agx_contrast = 1.42
+ssr_max_steps = 14
+ssr_fade_in = 0.12
+ssr_fade_out = 2.5
+ssr_depth_tolerance = 0.3
+ssao_radius = 1.6
+ssao_intensity = 1.8
+ssao_power = 1.4
+ssao_detail = 0.6
+ssao_light_affect = 0.15
+ssil_radius = 4.0
+ssil_intensity = 0.6
+glow_enabled = true
+glow_normalized = true
+glow_intensity = 0.04
+glow_bloom = 1.0
+glow_blend_mode = 4
+fog_enabled = true
+fog_mode = 1
+fog_light_color = Color(0.6431373, 0.6862745, 0.7411765, 1)
+fog_sun_scatter = 0.02
+fog_density = 0.85
+fog_aerial_perspective = 0.55
+fog_sky_affect = 0.0
+fog_height = 3.0
+fog_height_density = 0.015
+fog_depth_curve = 0.9
+fog_depth_begin = 120.0
+fog_depth_end = 2300.0
+volumetric_fog_enabled = true
+volumetric_fog_density = 0.0013
+volumetric_fog_albedo = Color(0.9098039, 0.93333334, 0.9490196, 1)
+volumetric_fog_anisotropy = 0.3
+volumetric_fog_length = 96.0
+volumetric_fog_ambient_inject = 0.4
+volumetric_fog_sky_affect = 0.0
+adjustment_enabled = true
+metadata/near_haze = 0.0013

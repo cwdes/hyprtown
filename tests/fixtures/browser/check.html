@@ -1,0 +1,125 @@
+<!doctype html>
+<!-- The world browser's check page (tools/browser_check.gd, tests/world_browser_test.gd): reports what the page sees
+     of the input it is sent and what the browser can do, as JSON in its title. Served from 127.0.0.1 by the check. -->
+<html>
+<head>
+<meta charset="utf-8">
+<title>check</title>
+<style>
+	html, body { margin: 0; height: 100%; background: #10202c; color: #e6eef4; font: 18px sans-serif; overflow: hidden; }
+	#box { position: absolute; left: 80px; top: 80px; width: 400px; height: 260px; background: #3a6a8c; }
+	#field { position: absolute; left: 560px; top: 80px; width: 520px; font-size: 22px; }
+	#gl { position: absolute; left: 80px; top: 400px; }
+	#flash { position: absolute; left: 560px; top: 160px; width: 200px; height: 120px; background: #000; }
+</style>
+</head>
+<body>
+<div id="box">click me</div>
+<input id="field" autocomplete="off">
+<div id="flash"></div>
+<canvas id="gl" width="320" height="200"></canvas>
+<script>
+const r = { keys: [], clicks: 0, buttons: [], dbl: 0, wheel: 0, lock: false, text: "", mx: 0, my: 0, maxMove: 0, raf: 0 };
+let pending = false;
+function report() {
+	if (pending) return;
+	pending = true;
+	queueMicrotask(() => { pending = false; document.title = JSON.stringify(r); });
+}
+addEventListener("keydown", (e) => {
+	r.keys.push(e.code + "|" + e.key + (e.ctrlKey ? "|ctrl" : "") + (e.shiftKey ? "|shift" : ""));
+	if (r.keys.length > 40) r.keys.shift();
+	// Each key flips a block's colour, so the picture changes the moment the page saw the key.
+	flash.style.background = flash.style.background === "rgb(255, 255, 255)" ? "#000" : "#fff";
+	if (e.code === "Escape") r.escape = (r.escape || 0) + 1;
+	report();
+});
+box.addEventListener("mousedown", (e) => { r.clicks++; r.buttons.push(e.button); report(); });
+box.addEventListener("dblclick", () => { r.dbl++; report(); });
+box.addEventListener("contextmenu", (e) => e.preventDefault());
+box.addEventListener("click", () => {
+	try {
+		const p = box.requestPointerLock();
+		if (p && p.catch) p.catch((err) => { r.lockError = String(err); report(); });
+	} catch (err) { r.lockError = String(err); report(); }
+	startTone();
+});
+document.addEventListener("pointerlockchange", () => { r.lock = document.pointerLockElement === box; report(); });
+document.addEventListener("pointerlockerror", () => { r.lockError = r.lockError || "pointerlockerror"; report(); });
+addEventListener("mousemove", (e) => { r.x = e.clientX; r.y = e.clientY; report(); });
+// Mouse look as a game hears it: on the element holding the pointer (all of it, as with a real pointer lock).
+box.addEventListener("mousemove", (e) => {
+	if (document.pointerLockElement !== box) return;
+	r.mx += e.movementX; r.my += e.movementY; r.maxMove = Math.max(r.maxMove, Math.abs(e.movementX), Math.abs(e.movementY));
+	report();
+});
+addEventListener("wheel", (e) => { r.wheel += e.deltaY; report(); });
+field.addEventListener("input", () => { r.text = field.value; report(); });
+addEventListener("paste", (e) => { r.pasteEvent = true; report(); });
+
+// What the browser can do.
+const v = document.createElement("video");
+const can = (t) => (window.MediaSource && MediaSource.isTypeSupported(t)) || v.canPlayType(t) === "probably";
+r.codecs = {
+	h264: can('video/mp4; codecs="avc1.42E01E"'),
+	h265: can('video/mp4; codecs="hvc1.1.6.L93.B0"'),
+	vp9: can('video/webm; codecs="vp9"'),
+	av1: can('video/mp4; codecs="av01.0.05M.08"'),
+	aac: can('audio/mp4; codecs="mp4a.40.2"'),
+	opus: can('audio/webm; codecs="opus"'),
+	mp3: v.canPlayType("audio/mpeg") !== "",
+};
+const gl = document.getElementById("gl").getContext("webgl2");
+r.webgl2 = !!gl;
+if (gl) {
+	const info = gl.getExtension("WEBGL_debug_renderer_info");
+	r.renderer = info ? gl.getParameter(info.UNMASKED_RENDERER_WEBGL) : gl.getParameter(gl.RENDERER);
+}
+r.wasm = typeof WebAssembly === "object" && WebAssembly.validate(new Uint8Array([0, 97, 115, 109, 1, 0, 0, 0]));
+r.gamepadApi = typeof navigator.getGamepads === "function";
+r.webgpu = "gpu" in navigator;
+r.ua = navigator.userAgent;
+if (navigator.requestMediaKeySystemAccess) {
+	const config = [{ initDataTypes: ["cenc"], videoCapabilities: [{ contentType: 'video/mp4; codecs="avc1.42E01E"' }] }];
+	navigator.requestMediaKeySystemAccess("com.widevine.alpha", config).then(() => { r.widevine = true; report(); }, () => { r.widevine = false; report(); });
+	navigator.requestMediaKeySystemAccess("org.w3.clearkey", config).then(() => { r.clearkey = true; report(); }, () => { r.clearkey = false; report(); });
+}
+addEventListener("gamepadconnected", (e) => { r.gamepad = e.gamepad.id; report(); });
+
+// A spinning WebGL quad: the animation frame rate the page gets.
+let frames = 0, since = performance.now(), angle = 0;
+function draw(now) {
+	frames++;
+	if (now - since >= 1000) { r.raf = Math.round(frames * 1000 / (now - since)); frames = 0; since = now; report(); }
+	if (gl) {
+		angle += 0.05;
+		gl.clearColor(0.5 + 0.5 * Math.sin(angle), 0.3, 0.5 + 0.5 * Math.cos(angle), 1);
+		gl.clear(gl.COLOR_BUFFER_BIT);
+	}
+	requestAnimationFrame(draw);
+}
+requestAnimationFrame(draw);
+
+// A tone after the first click (audio needs a gesture): 440 Hz left, 660 Hz right.
+let tone = null;
+function startTone() {
+	if (tone) return;
+	const ctx = new AudioContext();
+	const merger = ctx.createChannelMerger(2);
+	[440, 660].forEach((hz, ch) => {
+		const o = ctx.createOscillator();
+		const g = ctx.createGain();
+		o.frequency.value = hz;
+		g.gain.value = 0.2;
+		o.connect(g).connect(merger, 0, ch);
+		o.start();
+	});
+	merger.connect(ctx.destination);
+	tone = ctx;
+	r.tone = true;
+	report();
+}
+report();
+</script>
+</body>
+</html>

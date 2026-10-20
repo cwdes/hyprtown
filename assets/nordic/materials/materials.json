@@ -1,0 +1,289 @@
+{
+  "_comment": "The Nordic buildings' surfaces, by the glTF material name the .glb files carry. Read by the Blender kit (tools/blender/nordic_kit.py: plain factors for the export, the photographs for the preview renders) and by Godot (scripts/nordic/building_materials.gd swaps the plain factors for the photographs). `texture` is a Poly Haven CC0 texture listed in assets/manifest.json and fetched by tools/fetch_assets.py (not committed); `tile` is its real size in metres, already baked into the meshes' UVs (one UV unit is one tile, so a material uses uv1_scale 1); `grain` says which way its boards or grain run in the image (u across, v up), which the kit uses to lay boards the right way; `planks` (where given) is how many evenly spaced planks the photograph has across one tile, so each modelled board can carry exactly one of them. `color`, `roughness`, `metallic`, `alpha` and `emission` are the plain glTF factors the .glb carries (sRGB hex), so a building looks right before, or without, the photographs. `tint` multiplies the photograph (an sRGB colour, components above 1 brighten it); `texture_roughness` multiplies its roughness channel. `shader` (where given) is the Godot shader that draws the material instead of a plain ORMMaterial3D (the concrete's pours and lifts, the tie holes' recess); `radial_uv` gives a disc (the kit's disc()) UVs round its centre for such a shader.",
+  "materials": {
+    "nordic_concrete": {
+      "role": "board-formed concrete walls, fins and stairs, inside and out",
+      "texture": "wood_textured_concrete", "tile": 1.8, "grain": "v",
+      "tint": [1.0, 1.08, 1.2], "texture_roughness": 1.0,
+      "shader": "res://shaders/nordic_concrete.gdshader",
+      "color": "#7d7d7b", "roughness": 0.9
+    },
+    "nordic_concrete_floor": {
+      "role": "honed concrete floors (Builder's hall) and the model plinth",
+      "texture": "concrete_floor_worn_001", "tile": 3.0, "grain": null,
+      "tint": [1.0, 1.0, 1.0], "texture_roughness": 0.75,
+      "color": "#6d6e6d", "roughness": 0.55
+    },
+    "nordic_timber_black": {
+      "role": "black-stained vertical timber cladding, battens and fascias",
+      "texture": "black_painted_planks", "tile": 1.6, "grain": "v",
+      "tint": [1.3, 1.3, 1.3], "texture_roughness": 1.0,
+      "color": "#1c1c1c", "roughness": 0.8
+    },
+    "nordic_deck": {
+      "role": "weathered silver-grey decking, boardwalks and the jetty",
+      "texture": "wood_planks_grey", "tile": 1.5, "grain": "v", "planks": 5,
+      "tint": [0.95, 0.94, 0.91], "texture_roughness": 1.0, "wet_darken": 0.72,
+      "color": "#7a7670", "roughness": 0.85
+    },
+    "nordic_oak": {
+      "role": "pale oak floors, ceilings and soffits, and the props' oak (the photograph's orange taken towards a soft, light Nordic oak)",
+      "texture": "oak_wood_planks", "tile": 1.2, "grain": "u",
+      "tint": [1.12, 1.33, 1.58], "texture_roughness": 1.0,
+      "color": "#a07650", "roughness": 0.6
+    },
+    "nordic_boat_wood": {
+      "role": "the boat's tarred clinker planking",
+      "texture": "dark_wooden_planks", "tile": 2.0, "grain": "u",
+      "tint": [0.78, 0.72, 0.66], "texture_roughness": 1.0,
+      "color": "#33281f", "roughness": 0.7
+    },
+    "nordic_formwork": {
+      "role": "raw timber formwork boards, soldiers and braces",
+      "texture": "plank_flooring_03", "tile": 2.25, "grain": "u",
+      "tint": [1.08, 1.04, 0.98], "texture_roughness": 1.0,
+      "color": "#8c7a60", "roughness": 0.85
+    },
+    "nordic_canvas": {
+      "role": "the boat's canvas cover",
+      "texture": "hessian_380", "tile": 0.27, "grain": null,
+      "tint": [1.12, 1.06, 0.96], "texture_roughness": 1.0,
+      "color": "#8f7d62", "roughness": 0.95
+    },
+    "nordic_steel_black": {
+      "role": "thin black steel window frames, columns and stair rails",
+      "texture": null, "color": "#141516", "roughness": 0.42, "metallic": 0.6
+    },
+    "nordic_steel": {
+      "role": "galvanised steel: the radio mast, mooring cleats, the site lamp",
+      "texture": null, "color": "#8b8e90", "roughness": 0.45, "metallic": 0.85
+    },
+    "nordic_rebar": {
+      "role": "rusting reinforcing bar in the formwork",
+      "texture": null, "color": "#55392a", "roughness": 0.8, "metallic": 0.45
+    },
+    "nordic_glass": {
+      "role": "glazing, double-sided and alpha-blended",
+      "texture": null, "color": "#2c3a3e", "alpha": 0.22, "roughness": 0.03, "double_sided": true
+    },
+    "nordic_roof": {
+      "role": "the flat roofs' dark membrane (seen from above)",
+      "texture": null, "color": "#3a3c3d", "roughness": 0.95
+    },
+    "nordic_soot": {
+      "role": "dark recesses: the firebox",
+      "texture": null, "color": "#1d1c1a", "roughness": 0.95
+    },
+    "nordic_tie": {
+      "role": "form-tie holes in the concrete: discs with radial UVs, drawn as a cone recessed into the wall round a dark plug",
+      "texture": null, "radial_uv": true, "shader": "res://shaders/nordic_tie.gdshader",
+      "color": "#3a3a38", "roughness": 0.9
+    },
+    "nordic_light_warm": {
+      "role": "warm linear lights in ceilings and plinth reveals (emissive only; place real lights at the Lamp_ markers)",
+      "texture": null, "color": "#ffd9ad", "roughness": 0.5, "emission": "#ffc68a", "emission_strength": 6.0
+    },
+    "nordic_light_cool": {
+      "role": "the site lamp's cool work light (not amber: amber is reserved for ask lamps)",
+      "texture": null, "color": "#eef3ff", "roughness": 0.4, "emission": "#e6eeff", "emission_strength": 8.0
+    },
+    "nordic_light_red": {
+      "role": "the radio mast's beacon",
+      "texture": null, "color": "#ff3020", "roughness": 0.4, "emission": "#ff2a18", "emission_strength": 8.0
+    },
+    "nordic_screen": {
+      "role": "the lodge's live window, dark until the world gives it a ViewportTexture",
+      "texture": null, "color": "#07090a", "roughness": 0.18
+    },
+    "nordic_wool": {
+      "role": "props: soft grey wool and felt (cushions, sofas, rugs, throws)",
+      "texture": "rough_linen", "tile": 0.6, "grain": null,
+      "tint": [1.08, 0.98, 0.86], "texture_roughness": 1.0,
+      "color": "#948d83", "roughness": 1.0
+    },
+    "nordic_wool_dark": {
+      "role": "props: charcoal wool (outdoor cushions, armchairs, a rug's border)",
+      "texture": "rough_linen", "tile": 0.6, "grain": null,
+      "tint": [0.4, 0.38, 0.37], "texture_roughness": 1.0,
+      "color": "#46443f", "roughness": 1.0
+    },
+    "nordic_linen": {
+      "role": "props: pale linen (lamp shades, cushions, throws)",
+      "texture": "rough_linen", "tile": 0.45, "grain": null,
+      "tint": [1.32, 1.22, 1.08], "texture_roughness": 1.0,
+      "color": "#cbc3b4", "roughness": 0.95
+    },
+    "nordic_leather": {
+      "role": "props: brown leather (chair slings, a desk's blotter, book bags)",
+      "texture": "brown_leather", "tile": 0.8, "grain": null,
+      "tint": [0.92, 0.82, 0.72], "texture_roughness": 1.0,
+      "color": "#5a3a26", "roughness": 0.55
+    },
+    "nordic_walnut": {
+      "role": "props: dark walnut (Genesis's furniture, a globe's stand)",
+      "texture": "walnut_veneer", "tile": 1.0, "grain": "u",
+      "tint": [0.9, 0.86, 0.82], "texture_roughness": 1.0,
+      "color": "#4a3326", "roughness": 0.5
+    },
+    "nordic_oiled": {
+      "role": "props: dark oiled hardwood outdoors (deck chairs, a low sofa's frame, a slatted table)",
+      "texture": "walnut_veneer", "tile": 1.0, "grain": "u",
+      "tint": [0.62, 0.56, 0.52], "texture_roughness": 0.9,
+      "color": "#3d2c22", "roughness": 0.6
+    },
+    "nordic_canvas_painted": {
+      "role": "props: a canvas-skinned canoe's painted hull, dark green-grey",
+      "texture": null, "color": "#3a463f", "roughness": 0.65
+    },
+    "nordic_bark": {
+      "role": "props: pine bark on split firewood",
+      "texture": "pine_bark", "tile": 0.5, "grain": "u",
+      "tint": [0.85, 0.8, 0.75], "texture_roughness": 1.0,
+      "color": "#3d3027", "roughness": 0.95
+    },
+    "nordic_split_wood": {
+      "role": "props: split and sawn faces of firewood, pale and fresh",
+      "texture": null, "color": "#b9976b", "roughness": 0.9
+    },
+    "nordic_granite": {
+      "role": "props: grey granite with lichen (cairns, stepping stones, a stone bowl)",
+      "texture": "gray_rocks", "tile": 0.9, "grain": null,
+      "tint": [1.0, 1.0, 1.02], "texture_roughness": 1.0,
+      "color": "#77706a", "roughness": 0.85
+    },
+    "nordic_plaster": {"role": "props: a plaster cast (the Mason's studio's Doric capital), chalky and dead matt", "texture": null, "color": "#dcd6cb", "roughness": 0.93},
+    "nordic_marble": {"role": "props: old marble (a bust, a torso fragment), warmed by age", "texture": null, "color": "#c9c1b4", "roughness": 0.34},
+    "nordic_bronze": {"role": "props: old bronze (a small figure)", "texture": null, "color": "#4e3b25", "roughness": 0.42, "metallic": 0.9},
+    "nordic_verdigris": {"role": "props: verdigris in a bronze's hollows", "texture": null, "color": "#4d7a68", "roughness": 0.85, "metallic": 0.15},
+    "nordic_terracotta": {"role": "props: unglazed terracotta (amphorae)", "texture": null, "color": "#9a6446", "roughness": 0.86},
+    "nordic_black_glaze": {"role": "props: Attic black gloss on an amphora (a fine slip fired black, a soft sheen)", "texture": null, "color": "#15110e", "roughness": 0.3},
+    "nordic_brass": {
+      "role": "props: aged brass (lamps, candlesticks, a globe's meridian, hardware)",
+      "texture": null, "color": "#a8844a", "roughness": 0.32, "metallic": 0.9
+    },
+    "nordic_iron": {
+      "role": "props: black cast iron (stoves, wheels' tyres, hinges, a vise)",
+      "texture": null, "color": "#222222", "roughness": 0.62, "metallic": 0.5
+    },
+    "nordic_aluminium": {
+      "role": "props: brushed aluminium (machine frames, unfinished parts)",
+      "texture": null, "color": "#b4b7ba", "roughness": 0.35, "metallic": 0.9
+    },
+    "nordic_copper": {
+      "role": "props: copper (wire coils, a kettle)",
+      "texture": null, "color": "#a0603a", "roughness": 0.35, "metallic": 0.9
+    },
+    "nordic_powder": {
+      "role": "props: grey powder-coated steel (parts bins, a tool chest, instruments' housings)",
+      "texture": null, "color": "#55595c", "roughness": 0.6, "metallic": 0.2
+    },
+    "nordic_rubber": {
+      "role": "props: black rubber (cables, a cart's tyres, feet)",
+      "texture": null, "color": "#171717", "roughness": 0.9
+    },
+    "nordic_board": {
+      "role": "props: a circuit board's dark green solder mask",
+      "texture": null, "color": "#1c3328", "roughness": 0.45
+    },
+    "nordic_ceramic": {
+      "role": "props: off-white glazed ceramic (pots, vases, a lamp's base)",
+      "texture": null, "color": "#ddd8cf", "roughness": 0.38
+    },
+    "nordic_stoneware": {
+      "role": "props: dark speckled stoneware (planters, bowls, jugs)",
+      "texture": null, "color": "#57524b", "roughness": 0.6
+    },
+    "nordic_rope": {
+      "role": "props: hemp rope",
+      "texture": null, "color": "#9a855f", "roughness": 0.95
+    },
+    "nordic_soil": {
+      "role": "props: dark soil and bark mulch in planters",
+      "texture": null, "color": "#2a241f", "roughness": 1.0
+    },
+    "nordic_grass": {
+      "role": "props: low dry grasses in the planters (cards, both sides drawn)",
+      "texture": null, "color": "#8c8a58", "roughness": 0.9, "double_sided": true
+    },
+    "nordic_leaf": {
+      "role": "props: house plants' leaves (both sides drawn)",
+      "texture": null, "color": "#3a4d30", "roughness": 0.55, "double_sided": true
+    },
+    "nordic_paper": {
+      "role": "props: blank paper and card (stacks, a pad, labels)",
+      "texture": null, "color": "#e6e0d2", "roughness": 0.9
+    },
+    "nordic_kraft": {
+      "role": "props: kraft card (archive boxes, parcels' wrapping, bins' labels)",
+      "texture": null, "color": "#a48660", "roughness": 0.9
+    },
+    "nordic_wax": {
+      "role": "props: candle wax",
+      "texture": null, "color": "#eee6d6", "roughness": 0.5
+    },
+    "nordic_atlas": {
+      "role": "props: the paper atlas painted by tools/blender/props/atlas.py (book spines, covers, page edges, parchment, pegboard, the globe); its UVs point into assets/nordic/props/textures/atlas.jpg",
+      "texture": null, "atlas": "res://assets/nordic/props/textures/atlas.jpg", "color": "#6b5d50", "roughness": 0.75
+    },
+    "nordic_lantern": {
+      "role": "props: a lantern's warm frosted glass, dimmer than the lit windows (emissive)",
+      "texture": null, "color": "#ffe6c6", "roughness": 0.4, "emission": "#ffc27a", "emission_strength": 2.2
+    },
+    "nordic_shade": {
+      "role": "props: a lit lamp's linen shade, glowing warm from inside (emissive)",
+      "texture": null, "color": "#e8dcc6", "roughness": 0.8, "emission": "#ffc888", "emission_strength": 0.45
+    },
+    "nordic_flame": {
+      "role": "props: a candle's flame (emissive)",
+      "texture": null, "color": "#ffd9a0", "roughness": 0.5, "emission": "#ffb35c", "emission_strength": 5.0
+    },
+    "nordic_pine": {
+      "role": "props: plain pine (the council hall's studies, DECISIONS 195: a writing table, a desk, a cigar box)",
+      "texture": "oak_wood_planks", "tile": 1.2, "grain": "u", "tint": [1.25, 1.2, 1.05], "texture_roughness": 1.1,
+      "color": "#c9a878", "roughness": 0.75
+    },
+    "nordic_tin": {
+      "role": "props: tinplate (a camp lantern, a coffee pot, a kerosene can)",
+      "texture": null, "color": "#9a9c98", "roughness": 0.52, "metallic": 0.8
+    },
+    "nordic_whiteboard": {
+      "role": "props: a whiteboard's face",
+      "texture": null, "color": "#f1f1ee", "roughness": 0.28
+    },
+    "nordic_beige": {
+      "role": "props: the beige plastic of an early home computer",
+      "texture": null, "color": "#d2c9b2", "roughness": 0.62
+    },
+    "nordic_phosphor": {
+      "role": "props: a monochrome monitor's green phosphor (emissive)",
+      "texture": null, "color": "#142416", "roughness": 0.3, "emission": "#56ff7a", "emission_strength": 1.2
+    },
+    "nordic_red": {
+      "role": "props: red paint and pin heads",
+      "texture": null, "color": "#a8322a", "roughness": 0.5
+    },
+    "nordic_blue": {
+      "role": "props: blue pin heads, a map's water",
+      "texture": null, "color": "#2e4f8c", "roughness": 0.5
+    },
+    "nordic_purple": {
+      "role": "props: Tyrian purple wool (a kline's border and bolster)",
+      "texture": "rough_linen", "tile": 0.6, "grain": null, "tint": [0.55, 0.3, 0.5], "texture_roughness": 1.0,
+      "color": "#5a2d4e", "roughness": 1.0
+    },
+    "nordic_oxblood": {
+      "role": "props: oxblood leather, aged (a club chair, a folding screen's panels, a Bible's binding)",
+      "texture": "brown_leather", "tile": 0.6, "grain": null, "tint": [0.7, 0.36, 0.3], "texture_roughness": 0.9,
+      "color": "#4a1d17", "roughness": 0.45
+    },
+    "nordic_mahogany": {
+      "role": "props: French-polished mahogany (a humidor, a low bookcase, a lacquered screen's frame)",
+      "texture": "walnut_veneer", "tile": 1.0, "grain": "u", "tint": [0.78, 0.5, 0.4], "texture_roughness": 0.7,
+      "color": "#3e1f15", "roughness": 0.32
+    },
+    "nordic_green_glass": {
+      "role": "props: a banker's lamp's cased green glass shade, a little light coming through it (emissive)",
+      "texture": null, "color": "#164a2c", "roughness": 0.12, "emission": "#2f8a4c", "emission_strength": 0.35
+    }
+  }
+}

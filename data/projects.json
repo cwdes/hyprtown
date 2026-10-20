@@ -1,0 +1,46 @@
+{
+  "_about": "Project desks shipped with Agora (sidecar/agora_sidecar/projects.py, DECISIONS 176). Each entry mirrors the project rubric (projects.new_rubric): what the project is, who works there, what its tasks may write and never touch, what it may read, how its scripts run, the checks every change must pass, what starts work on its own, who it works with, its limits and whether a passing change applies on its own. Only the owner edits this file and ~/.agent-agora/projects.json (written only when they approve a project.add card); no tool an agent can call writes either. The data project is the Lab: exactly what workspace.PROJECTS and the Lab's code held before (DECISIONS 148, 158, 161).",
+  "projects": [
+    {
+      "id": "data-project",
+      "name": "Data project",
+      "words": "your data project",
+      "path": "~/Projects/data-project",
+      "kind": "data",
+      "purpose": "A private data analysis: the screens that flag statistically unusual rows, records requests and write-ups.",
+      "progress": "A filled findings write-up with real counts.",
+      "agent": {"id": "lab", "name": "Analyst", "template": "lab", "lives": "lab",
+                "job": "Screen the data for unusual rows, take in records deliveries, keep findings honest (a flag is not a finding).",
+                "reports_to": "genesis"},
+      "writable": ["scripts/", "findings/", "docs/", "tests/", "README.md"],
+      "suffixes": [".py", ".md", ".txt", ".sql"],
+      "never": ["*.private.*"],
+      "copy_untracked": ["outputs/"],
+      "readable": {
+        "paths": [["findings/", [".md"]], ["docs/", [".md", ".txt"]], ["scripts/", [".py", ".sql"]], ["tests/", [".py"]],
+                  ["outputs/dashboard/", [".csv"]], ["README.md", [".md"]], ["CLAUDE.md", [".md"]]],
+        "not": ["*.private.*"],
+        "data": "data/",
+        "sensitive": true,
+        "name_lists": {
+          "outputs/names.csv": ["name"]
+        }
+      },
+      "results": "outputs/",
+      "drops": true,
+      "run": {"interpreter": ".venv/bin/python", "scripts": "scripts/*.py", "timeout_minutes": 15, "network": true},
+      "checks": [
+        {"name": "Python compiles", "builtin": "compile", "required": true},
+        {"name": "No private names", "builtin": "names", "required": true},
+        {"name": "Project tests", "builtin": "unittest", "required": true},
+        {"name": "Findings filled", "builtin": "findings", "required": true}
+      ],
+      "triggers": [],
+      "collaborators": {"takes_from": ["correspondent"], "asks": [], "shares": "counts"},
+      "limits": {"runs_per_day": 12, "model": "opus", "usd_per_day": 5},
+      "auto_apply": true,
+      "push": "never",
+      "author": ["Lab lead (Hyprtown)", "lab@hyprtown.invalid"]
+    }
+  ]
+}

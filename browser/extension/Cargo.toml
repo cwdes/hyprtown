@@ -1,0 +1,17 @@
+[package]
+name = "agora-browser"
+edition.workspace = true
+version.workspace = true
+license.workspace = true
+publish.workspace = true
+
+[lib]
+name = "agora_browser"
+crate-type = ["cdylib", "rlib"]
+
+[dependencies]
+agora-browser-protocol = { path = "../protocol" }
+godot = { version = "=0.5.5", features = ["api-4-7"] }
+libc = "0.2"
+# Vulkan, only to make the pages' staging images in memory the game maps (gpu.rs); the device is Godot's own.
+ash = { version = "0.38", default-features = false, features = ["loaded", "std"] }

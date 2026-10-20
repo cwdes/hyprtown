@@ -1,0 +1,2320 @@
+{
+ "deck_chair": {
+  "group": "outdoor",
+  "triangles": 816,
+  "min": [
+   -0.363,
+   0.0,
+   -0.4
+  ],
+  "max": [
+   0.363,
+   0.754,
+   0.424
+  ],
+  "collider": true,
+  "markers": []
+ },
+ "lounge_sofa": {
+  "group": "outdoor",
+  "triangles": 1480,
+  "min": [
+   -1.05,
+   0.0,
+   -0.43
+  ],
+  "max": [
+   1.05,
+   0.795,
+   0.43
+  ],
+  "collider": true,
+  "markers": []
+ },
+ "side_table": {
+  "group": "outdoor",
+  "triangles": 288,
+  "min": [
+   -0.26,
+   0.0,
+   -0.26
+  ],
+  "max": [
+   0.26,
+   0.49,
+   0.26
+  ],
+  "collider": true,
+  "markers": []
+ },
+ "low_table": {
+  "group": "outdoor",
+  "triangles": 528,
+  "min": [
+   -0.55,
+   0.0,
+   -0.295
+  ],
+  "max": [
+   0.55,
+   0.38,
+   0.295
+  ],
+  "collider": true,
+  "markers": []
+ },
+ "deck_lantern": {
+  "group": "outdoor",
+  "triangles": 288,
+  "min": [
+   -0.088,
+   0.0,
+   -0.088
+  ],
+  "max": [
+   0.088,
+   0.442,
+   0.088
+  ],
+  "collider": false,
+  "markers": [
+   "Marker_Light"
+  ]
+ },
+ "door_lantern": {
+  "group": "outdoor",
+  "triangles": 248,
+  "min": [
+   -0.078,
+   -0.32,
+   -0.278
+  ],
+  "max": [
+   0.078,
+   0.12,
+   0.0
+  ],
+  "collider": false,
+  "markers": [
+   "Marker_Light"
+  ]
+ },
+ "firewood_stack": {
+  "group": "outdoor",
+  "triangles": 1960,
+  "min": [
+   -0.825,
+   0.0,
+   -0.24
+  ],
+  "max": [
+   0.825,
+   1.152,
+   0.239
+  ],
+  "collider": true,
+  "markers": []
+ },
+ "planter": {
+  "group": "outdoor",
+  "triangles": 596,
+  "min": [
+   -0.689,
+   0.0,
+   -0.28
+  ],
+  "max": [
+   0.688,
+   0.972,
+   0.273
+  ],
+  "collider": true,
+  "markers": []
+ },
+ "grass_pot": {
+  "group": "outdoor",
+  "triangles": 434,
+  "min": [
+   -0.282,
+   0.0,
+   -0.311
+  ],
+  "max": [
+   0.307,
+   0.948,
+   0.357
+  ],
+  "collider": true,
+  "markers": []
+ },
+ "rope_coil": {
+  "group": "outdoor",
+  "triangles": 1040,
+  "min": [
+   -0.248,
+   -0.002,
+   -0.223
+  ],
+  "max": [
+   0.235,
+   0.072,
+   0.241
+  ],
+  "collider": false,
+  "markers": []
+ },
+ "fish_crate": {
+  "group": "outdoor",
+  "triangles": 852,
+  "min": [
+   -0.31,
+   0.0,
+   -0.2
+  ],
+  "max": [
+   0.31,
+   0.3,
+   0.2
+  ],
+  "collider": true,
+  "markers": []
+ },
+ "creel": {
+  "group": "outdoor",
+  "triangles": 840,
+  "min": [
+   -0.31,
+   0.0,
+   -0.218
+  ],
+  "max": [
+   0.31,
+   0.258,
+   0.218
+  ],
+  "collider": true,
+  "markers": []
+ },
+ "oars": {
+  "group": "outdoor",
+  "triangles": 496,
+  "min": [
+   -1.2,
+   -0.008,
+   -0.075
+  ],
+  "max": [
+   1.281,
+   0.048,
+   0.209
+  ],
+  "collider": false,
+  "markers": []
+ },
+ "canoe_rack": {
+  "group": "outdoor",
+  "triangles": 1816,
+  "min": [
+   -2.307,
+   -0.01,
+   -0.444
+  ],
+  "max": [
+   2.307,
+   0.995,
+   0.444
+  ],
+  "collider": true,
+  "markers": []
+ },
+ "handcart": {
+  "group": "outdoor",
+  "triangles": 2068,
+  "min": [
+   -0.47,
+   -0.004,
+   -1.124
+  ],
+  "max": [
+   0.47,
+   0.562,
+   0.517
+  ],
+  "collider": true,
+  "markers": []
+ },
+ "bench": {
+  "group": "outdoor",
+  "triangles": 484,
+  "min": [
+   -0.9,
+   0.0,
+   -0.204
+  ],
+  "max": [
+   0.9,
+   0.45,
+   0.204
+  ],
+  "collider": true,
+  "markers": []
+ },
+ "stepping_stone": {
+  "group": "outdoor",
+  "triangles": 80,
+  "min": [
+   -0.325,
+   0.0,
+   -0.286
+  ],
+  "max": [
+   0.32,
+   0.073,
+   0.255
+  ],
+  "collider": false,
+  "markers": []
+ },
+ "rain_barrel": {
+  "group": "outdoor",
+  "triangles": 1058,
+  "min": [
+   -0.313,
+   0.0,
+   -0.389
+  ],
+  "max": [
+   0.313,
+   0.98,
+   0.313
+  ],
+  "collider": true,
+  "markers": []
+ },
+ "cairn": {
+  "group": "outdoor",
+  "triangles": 400,
+  "min": [
+   -0.214,
+   0.0,
+   -0.196
+  ],
+  "max": [
+   0.212,
+   0.379,
+   0.216
+  ],
+  "collider": true,
+  "markers": []
+ },
+ "cairn_small": {
+  "group": "outdoor",
+  "triangles": 240,
+  "min": [
+   -0.112,
+   0.0,
+   -0.21
+  ],
+  "max": [
+   0.135,
+   0.215,
+   0.149
+  ],
+  "collider": true,
+  "markers": []
+ },
+ "stove_flue": {
+  "group": "outdoor",
+  "triangles": 204,
+  "min": [
+   -0.18,
+   0.0,
+   -0.175
+  ],
+  "max": [
+   0.18,
+   1.42,
+   0.175
+  ],
+  "collider": false,
+  "markers": []
+ },
+ "sofa": {
+  "group": "lodge",
+  "triangles": 7044,
+  "min": [
+   -1.208,
+   -0.001,
+   -0.467
+  ],
+  "max": [
+   1.221,
+   0.906,
+   0.481
+  ],
+  "collider": true,
+  "markers": []
+ },
+ "sofa_dark": {
+  "group": "lodge",
+  "triangles": 7044,
+  "min": [
+   -1.158,
+   -0.001,
+   -0.467
+  ],
+  "max": [
+   1.171,
+   0.906,
+   0.481
+  ],
+  "collider": true,
+  "markers": []
+ },
+ "armchair": {
+  "group": "lodge",
+  "triangles": 3420,
+  "min": [
+   -0.421,
+   0.0,
+   -0.41
+  ],
+  "max": [
+   0.421,
+   0.872,
+   0.419
+  ],
+  "collider": true,
+  "markers": []
+ },
+ "lounge_chair": {
+  "group": "lodge",
+  "triangles": 816,
+  "min": [
+   -0.37,
+   0.0,
+   -0.4
+  ],
+  "max": [
+   0.37,
+   0.764,
+   0.461
+  ],
+  "collider": true,
+  "markers": []
+ },
+ "coffee_table": {
+  "group": "lodge",
+  "triangles": 2392,
+  "min": [
+   -0.65,
+   0.0,
+   -0.35
+  ],
+  "max": [
+   0.65,
+   0.36,
+   0.35
+  ],
+  "collider": true,
+  "markers": []
+ },
+ "rug": {
+  "group": "lodge",
+  "triangles": 1052,
+  "min": [
+   -1.5,
+   0.0,
+   -1.145
+  ],
+  "max": [
+   1.5,
+   0.014,
+   1.145
+  ],
+  "collider": false,
+  "markers": []
+ },
+ "bookshelf": {
+  "group": "lodge",
+  "triangles": 2228,
+  "min": [
+   -0.9,
+   0.0,
+   -0.18
+  ],
+  "max": [
+   0.9,
+   2.2,
+   0.18
+  ],
+  "collider": true,
+  "markers": []
+ },
+ "dining_table": {
+  "group": "lodge",
+  "triangles": 332,
+  "min": [
+   -1.2,
+   0.0,
+   -0.475
+  ],
+  "max": [
+   1.2,
+   0.74,
+   0.475
+  ],
+  "collider": true,
+  "markers": []
+ },
+ "dining_chair": {
+  "group": "lodge",
+  "triangles": 644,
+  "min": [
+   -0.226,
+   -0.001,
+   -0.22
+  ],
+  "max": [
+   0.226,
+   0.801,
+   0.257
+  ],
+  "collider": true,
+  "markers": []
+ },
+ "kitchen_island": {
+  "group": "lodge",
+  "triangles": 944,
+  "min": [
+   -1.2,
+   0.0,
+   -0.495
+  ],
+  "max": [
+   1.2,
+   1.294,
+   0.475
+  ],
+  "collider": true,
+  "markers": []
+ },
+ "kitchen_counter": {
+  "group": "lodge",
+  "triangles": 4212,
+  "min": [
+   -1.51,
+   0.0,
+   -0.33
+  ],
+  "max": [
+   1.51,
+   1.71,
+   0.31
+  ],
+  "collider": true,
+  "markers": []
+ },
+ "bar_stool": {
+  "group": "lodge",
+  "triangles": 400,
+  "min": [
+   -0.18,
+   -0.001,
+   -0.18
+  ],
+  "max": [
+   0.18,
+   0.66,
+   0.18
+  ],
+  "collider": true,
+  "markers": []
+ },
+ "plant_tree": {
+  "group": "lodge",
+  "triangles": 1244,
+  "min": [
+   -0.521,
+   0.0,
+   -0.465
+  ],
+  "max": [
+   0.537,
+   1.637,
+   0.566
+  ],
+  "collider": true,
+  "markers": []
+ },
+ "plant_floor": {
+  "group": "lodge",
+  "triangles": 284,
+  "min": [
+   -0.332,
+   0.0,
+   -0.241
+  ],
+  "max": [
+   0.257,
+   1.227,
+   0.278
+  ],
+  "collider": true,
+  "markers": []
+ },
+ "plant_pot": {
+  "group": "lodge",
+  "triangles": 392,
+  "min": [
+   -0.192,
+   -0.138,
+   -0.155
+  ],
+  "max": [
+   0.164,
+   0.234,
+   0.194
+  ],
+  "collider": false,
+  "markers": []
+ },
+ "floor_lamp": {
+  "group": "lodge",
+  "triangles": 736,
+  "min": [
+   -0.203,
+   0.0,
+   -0.203
+  ],
+  "max": [
+   0.203,
+   1.623,
+   0.203
+  ],
+  "collider": true,
+  "markers": [
+   "Marker_Light"
+  ]
+ },
+ "table_lamp": {
+  "group": "lodge",
+  "triangles": 280,
+  "min": [
+   -0.17,
+   0.0,
+   -0.17
+  ],
+  "max": [
+   0.17,
+   0.55,
+   0.17
+  ],
+  "collider": false,
+  "markers": [
+   "Marker_Light"
+  ]
+ },
+ "vase_branches": {
+  "group": "lodge",
+  "triangles": 420,
+  "min": [
+   -0.221,
+   0.0,
+   -0.2
+  ],
+  "max": [
+   0.192,
+   1.168,
+   0.221
+  ],
+  "collider": false,
+  "markers": []
+ },
+ "bowl": {
+  "group": "lodge",
+  "triangles": 192,
+  "min": [
+   -0.16,
+   0.0,
+   -0.16
+  ],
+  "max": [
+   0.16,
+   0.085,
+   0.16
+  ],
+  "collider": false,
+  "markers": []
+ },
+ "book_stack": {
+  "group": "lodge",
+  "triangles": 30,
+  "min": [
+   -0.13,
+   -0.0,
+   -0.095
+  ],
+  "max": [
+   0.13,
+   0.083,
+   0.095
+  ],
+  "collider": false,
+  "markers": []
+ },
+ "parts_shelf": {
+  "group": "workshop",
+  "triangles": 3580,
+  "min": [
+   -0.6,
+   0.0,
+   -0.225
+  ],
+  "max": [
+   0.6,
+   2.0,
+   0.225
+  ],
+  "collider": true,
+  "markers": []
+ },
+ "pegboard": {
+  "group": "workshop",
+  "triangles": 1184,
+  "min": [
+   -0.63,
+   -0.03,
+   -0.072
+  ],
+  "max": [
+   0.63,
+   0.93,
+   0.0
+  ],
+  "collider": false,
+  "markers": []
+ },
+ "parts_bins": {
+  "group": "workshop",
+  "triangles": 392,
+  "min": [
+   -0.496,
+   0.0,
+   -0.151
+  ],
+  "max": [
+   0.406,
+   0.25,
+   0.13
+  ],
+  "collider": false,
+  "markers": []
+ },
+ "spools": {
+  "group": "workshop",
+  "triangles": 592,
+  "min": [
+   -0.265,
+   0.0,
+   -0.095
+  ],
+  "max": [
+   0.375,
+   0.08,
+   0.095
+  ],
+  "collider": false,
+  "markers": []
+ },
+ "tool_chest": {
+  "group": "workshop",
+  "triangles": 568,
+  "min": [
+   -0.36,
+   0.003,
+   -0.25
+  ],
+  "max": [
+   0.36,
+   0.95,
+   0.23
+  ],
+  "collider": true,
+  "markers": []
+ },
+ "cable_tray": {
+  "group": "workshop",
+  "triangles": 570,
+  "min": [
+   -1.52,
+   -0.03,
+   -0.19
+  ],
+  "max": [
+   1.52,
+   0.6,
+   0.19
+  ],
+  "collider": false,
+  "markers": []
+ },
+ "bench_instrument": {
+  "group": "workshop",
+  "triangles": 444,
+  "min": [
+   -0.218,
+   0.0,
+   -0.19
+  ],
+  "max": [
+   0.18,
+   0.227,
+   0.15
+  ],
+  "collider": false,
+  "markers": []
+ },
+ "microscope": {
+  "group": "workshop",
+  "triangles": 356,
+  "min": [
+   -0.12,
+   0.0,
+   -0.15
+  ],
+  "max": [
+   0.12,
+   0.454,
+   0.12
+  ],
+  "collider": false,
+  "markers": []
+ },
+ "printer_3d": {
+  "group": "workshop",
+  "triangles": 602,
+  "min": [
+   -0.23,
+   0.0,
+   -0.234
+  ],
+  "max": [
+   0.307,
+   0.46,
+   0.23
+  ],
+  "collider": false,
+  "markers": []
+ },
+ "vise": {
+  "group": "workshop",
+  "triangles": 376,
+  "min": [
+   -0.1,
+   0.0,
+   -0.196
+  ],
+  "max": [
+   0.1,
+   0.13,
+   0.12
+  ],
+  "collider": false,
+  "markers": []
+ },
+ "soldering_station": {
+  "group": "workshop",
+  "triangles": 284,
+  "min": [
+   -0.08,
+   0.0,
+   -0.091
+  ],
+  "max": [
+   0.222,
+   0.162,
+   0.154
+  ],
+  "collider": false,
+  "markers": []
+ },
+ "part_arm": {
+  "group": "workshop",
+  "triangles": 652,
+  "min": [
+   -0.141,
+   -0.007,
+   -0.09
+  ],
+  "max": [
+   0.395,
+   0.376,
+   0.09
+  ],
+  "collider": false,
+  "markers": []
+ },
+ "part_board": {
+  "group": "workshop",
+  "triangles": 376,
+  "min": [
+   -0.125,
+   0.0,
+   -0.085
+  ],
+  "max": [
+   0.202,
+   0.038,
+   0.163
+  ],
+  "collider": false,
+  "markers": []
+ },
+ "part_frame": {
+  "group": "workshop",
+  "triangles": 612,
+  "min": [
+   -0.15,
+   -0.007,
+   -0.15
+  ],
+  "max": [
+   0.3,
+   0.3,
+   0.2
+  ],
+  "collider": false,
+  "markers": []
+ },
+ "shop_stool": {
+  "group": "workshop",
+  "triangles": 328,
+  "min": [
+   -0.187,
+   -0.001,
+   -0.187
+  ],
+  "max": [
+   0.187,
+   0.62,
+   0.187
+  ],
+  "collider": true,
+  "markers": []
+ },
+ "sorting_desk": {
+  "group": "mail",
+  "triangles": 1540,
+  "min": [
+   -0.65,
+   0.0,
+   -0.31
+  ],
+  "max": [
+   0.65,
+   0.964,
+   0.31
+  ],
+  "collider": true,
+  "markers": []
+ },
+ "side_cabinet": {
+  "group": "mail",
+  "triangles": 336,
+  "min": [
+   -0.7,
+   0.0,
+   -0.237
+  ],
+  "max": [
+   0.7,
+   0.82,
+   0.225
+  ],
+  "collider": true,
+  "markers": []
+ },
+ "archive_boxes": {
+  "group": "mail",
+  "triangles": 336,
+  "min": [
+   -0.194,
+   0.0,
+   -0.169
+  ],
+  "max": [
+   0.21,
+   0.44,
+   0.153
+  ],
+  "collider": true,
+  "markers": []
+ },
+ "paper_stack": {
+  "group": "mail",
+  "triangles": 244,
+  "min": [
+   -0.163,
+   0.0,
+   -0.114
+  ],
+  "max": [
+   0.164,
+   0.185,
+   0.121
+  ],
+  "collider": false,
+  "markers": []
+ },
+ "library_ladder": {
+  "group": "mail",
+  "triangles": 544,
+  "min": [
+   -0.245,
+   0.0,
+   -0.035
+  ],
+  "max": [
+   0.245,
+   3.535,
+   0.076
+  ],
+  "collider": false,
+  "markers": []
+ },
+ "basket_scrolls": {
+  "group": "mail",
+  "triangles": 864,
+  "min": [
+   -0.182,
+   0.0,
+   -0.179
+  ],
+  "max": [
+   0.182,
+   0.73,
+   0.179
+  ],
+  "collider": true,
+  "markers": []
+ },
+ "globe": {
+  "group": "library",
+  "triangles": 1716,
+  "min": [
+   -0.278,
+   -0.005,
+   -0.278
+  ],
+  "max": [
+   0.278,
+   1.033,
+   0.278
+  ],
+  "collider": true,
+  "markers": []
+ },
+ "armillary": {
+  "group": "library",
+  "triangles": 1752,
+  "min": [
+   -0.256,
+   0.0,
+   -0.256
+  ],
+  "max": [
+   0.256,
+   1.32,
+   0.256
+  ],
+  "collider": true,
+  "markers": []
+ },
+ "candelabra": {
+  "group": "library",
+  "triangles": 620,
+  "min": [
+   -0.155,
+   0.0,
+   -0.078
+  ],
+  "max": [
+   0.155,
+   0.578,
+   0.078
+  ],
+  "collider": false,
+  "markers": [
+   "Marker_Light"
+  ]
+ },
+ "brass_lamp": {
+  "group": "library",
+  "triangles": 212,
+  "min": [
+   -0.09,
+   0.0,
+   -0.227
+  ],
+  "max": [
+   0.09,
+   0.481,
+   0.089
+  ],
+  "collider": false,
+  "markers": [
+   "Marker_Light"
+  ]
+ },
+ "candles": {
+  "group": "library",
+  "triangles": 336,
+  "min": [
+   -0.125,
+   0.0,
+   -0.125
+  ],
+  "max": [
+   0.125,
+   0.226,
+   0.125
+  ],
+  "collider": false,
+  "markers": [
+   "Marker_Light"
+  ]
+ },
+ "scrolls": {
+  "group": "library",
+  "triangles": 614,
+  "min": [
+   -0.312,
+   0.0,
+   -0.321
+  ],
+  "max": [
+   0.277,
+   0.077,
+   0.192
+  ],
+  "collider": false,
+  "markers": []
+ },
+ "book_stack_tall": {
+  "group": "library",
+  "triangles": 50,
+  "min": [
+   -0.166,
+   -0.0,
+   -0.12
+  ],
+  "max": [
+   0.166,
+   0.166,
+   0.12
+  ],
+  "collider": false,
+  "markers": []
+ },
+ "library_ladder_tall": {
+  "group": "library",
+  "triangles": 616,
+  "min": [
+   -0.245,
+   0.0,
+   -0.035
+  ],
+  "max": [
+   0.245,
+   4.485,
+   0.076
+  ],
+  "collider": false,
+  "markers": []
+ },
+ "desk": {
+  "group": "home",
+  "triangles": 552,
+  "min": [
+   -0.95,
+   0.0,
+   -0.425
+  ],
+  "max": [
+   0.95,
+   0.74,
+   0.425
+  ],
+  "collider": true,
+  "markers": []
+ },
+ "desk_chair": {
+  "group": "home",
+  "triangles": 2176,
+  "min": [
+   -0.334,
+   0.0,
+   -0.36
+  ],
+  "max": [
+   0.334,
+   0.891,
+   0.297
+  ],
+  "collider": true,
+  "markers": []
+ },
+ "desk_lamp": {
+  "group": "home",
+  "triangles": 1744,
+  "min": [
+   -0.082,
+   0.0,
+   -0.378
+  ],
+  "max": [
+   0.082,
+   0.563,
+   0.082
+  ],
+  "collider": false,
+  "markers": [
+   "Marker_Light"
+  ]
+ },
+ "record_cabinet": {
+  "group": "home",
+  "triangles": 2650,
+  "min": [
+   -0.85,
+   0.0,
+   -0.225
+  ],
+  "max": [
+   0.85,
+   0.894,
+   0.225
+  ],
+  "collider": true,
+  "markers": []
+ },
+ "bar_cabinet": {
+  "group": "home",
+  "triangles": 1368,
+  "min": [
+   -0.6,
+   0.0,
+   -0.26
+  ],
+  "max": [
+   0.6,
+   1.256,
+   0.23
+  ],
+  "collider": true,
+  "markers": []
+ },
+ "amphora": {
+  "group": "home",
+  "triangles": 4168,
+  "min": [
+   -0.202,
+   0.0,
+   -0.19
+  ],
+  "max": [
+   0.202,
+   0.807,
+   0.19
+  ],
+  "collider": true,
+  "markers": []
+ },
+ "amphora_small": {
+  "group": "home",
+  "triangles": 4168,
+  "min": [
+   -0.133,
+   0.0,
+   -0.125
+  ],
+  "max": [
+   0.133,
+   0.533,
+   0.125
+  ],
+  "collider": true,
+  "markers": []
+ },
+ "celestial_globe": {
+  "group": "home",
+  "triangles": 2204,
+  "min": [
+   -0.308,
+   -0.004,
+   -0.332
+  ],
+  "max": [
+   0.308,
+   1.054,
+   0.308
+  ],
+  "collider": true,
+  "markers": [
+   "Marker_Globe"
+  ]
+ },
+ "desk_set": {
+  "group": "home",
+  "triangles": 1264,
+  "min": [
+   -0.46,
+   0.0,
+   -0.37
+  ],
+  "max": [
+   0.46,
+   0.093,
+   0.1
+  ],
+  "collider": false,
+  "markers": []
+ },
+ "doric_capital": {
+  "group": "studio",
+  "triangles": 2980,
+  "min": [
+   -0.379,
+   0.0,
+   -0.379
+  ],
+  "max": [
+   0.379,
+   0.862,
+   0.379
+  ],
+  "collider": true,
+  "markers": []
+ },
+ "material_samples": {
+  "group": "studio",
+  "triangles": 404,
+  "min": [
+   -1.309,
+   -0.002,
+   -1.102
+  ],
+  "max": [
+   1.118,
+   0.8,
+   0.982
+  ],
+  "collider": false,
+  "markers": []
+ },
+ "council_chair": {
+  "group": "council",
+  "triangles": 948,
+  "min": [
+   -0.316,
+   -0.007,
+   -0.374
+  ],
+  "max": [
+   0.316,
+   0.776,
+   0.383
+  ],
+  "collider": true,
+  "markers": []
+ },
+ "council_chair_owner": {
+  "group": "council",
+  "triangles": 1220,
+  "min": [
+   -0.356,
+   -0.006,
+   -0.374
+  ],
+  "max": [
+   0.357,
+   0.918,
+   0.383
+  ],
+  "collider": true,
+  "markers": []
+ },
+ "council_table": {
+  "group": "council",
+  "triangles": 3108,
+  "min": [
+   -1.5,
+   0.0,
+   -1.5
+  ],
+  "max": [
+   1.5,
+   0.753,
+   1.5
+  ],
+  "collider": false,
+  "markers": []
+ },
+ "council_lectern": {
+  "group": "council",
+  "triangles": 352,
+  "min": [
+   -0.3,
+   0.0,
+   -0.26
+  ],
+  "max": [
+   0.3,
+   1.139,
+   0.26
+  ],
+  "collider": true,
+  "markers": []
+ },
+ "council_lamp": {
+  "group": "council",
+  "triangles": 2832,
+  "min": [
+   -1.002,
+   -0.07,
+   -1.002
+  ],
+  "max": [
+   1.002,
+   4.1,
+   1.002
+  ],
+  "collider": false,
+  "markers": [
+   "Marker_Light"
+  ]
+ },
+ "council_tripod": {
+  "group": "council",
+  "triangles": 780,
+  "min": [
+   -0.142,
+   0.0,
+   -0.223
+  ],
+  "max": [
+   0.252,
+   1.56,
+   0.223
+  ],
+  "collider": true,
+  "markers": [
+   "Marker_Light"
+  ]
+ },
+ "kline": {
+  "group": "eras",
+  "triangles": 2524,
+  "min": [
+   -0.93,
+   0.0,
+   -0.394
+  ],
+  "max": [
+   1.025,
+   0.778,
+   0.394
+  ],
+  "collider": true,
+  "markers": []
+ },
+ "trapeza": {
+  "group": "eras",
+  "triangles": 480,
+  "min": [
+   -0.36,
+   0.0,
+   -0.36
+  ],
+  "max": [
+   0.36,
+   0.45,
+   0.36
+  ],
+  "collider": true,
+  "markers": []
+ },
+ "capsa": {
+  "group": "eras",
+  "triangles": 1684,
+  "min": [
+   -0.156,
+   -0.065,
+   -0.156
+  ],
+  "max": [
+   0.29,
+   0.415,
+   0.202
+  ],
+  "collider": true,
+  "markers": []
+ },
+ "krater": {
+  "group": "eras",
+  "triangles": 2924,
+  "min": [
+   -0.253,
+   0.0,
+   -0.245
+  ],
+  "max": [
+   0.253,
+   0.955,
+   0.245
+  ],
+  "collider": true,
+  "markers": []
+ },
+ "kylix": {
+  "group": "eras",
+  "triangles": 600,
+  "min": [
+   -0.149,
+   0.0,
+   -0.105
+  ],
+  "max": [
+   0.149,
+   0.089,
+   0.105
+  ],
+  "collider": false,
+  "markers": []
+ },
+ "oil_lamp": {
+  "group": "eras",
+  "triangles": 300,
+  "min": [
+   -0.063,
+   0.0,
+   -0.045
+  ],
+  "max": [
+   0.082,
+   0.073,
+   0.045
+  ],
+  "collider": false,
+  "markers": [
+   "Marker_Light"
+  ]
+ },
+ "wax_tablet": {
+  "group": "eras",
+  "triangles": 332,
+  "min": [
+   -0.215,
+   -0.006,
+   -0.075
+  ],
+  "max": [
+   0.215,
+   0.025,
+   0.103
+  ],
+  "collider": false,
+  "markers": []
+ },
+ "specimen_table": {
+  "group": "eras",
+  "triangles": 1818,
+  "min": [
+   -0.7,
+   0.0,
+   -0.35
+  ],
+  "max": [
+   0.7,
+   0.822,
+   0.35
+  ],
+  "collider": true,
+  "markers": []
+ },
+ "scroll_nidi": {
+  "group": "eras",
+  "triangles": 2332,
+  "min": [
+   -0.8,
+   0.0,
+   -0.2
+  ],
+  "max": [
+   0.8,
+   1.71,
+   0.2
+  ],
+  "collider": true,
+  "markers": []
+ },
+ "writing_table": {
+  "group": "eras",
+  "triangles": 420,
+  "min": [
+   -0.65,
+   0.0,
+   -0.35
+  ],
+  "max": [
+   0.65,
+   0.76,
+   0.35
+  ],
+  "collider": true,
+  "markers": []
+ },
+ "cafe_chair": {
+  "group": "eras",
+  "triangles": 984,
+  "min": [
+   -0.213,
+   -0.001,
+   -0.213
+  ],
+  "max": [
+   0.213,
+   0.953,
+   0.213
+  ],
+  "collider": true,
+  "markers": []
+ },
+ "writing_ball": {
+  "group": "eras",
+  "triangles": 2652,
+  "min": [
+   -0.16,
+   -0.02,
+   -0.136
+  ],
+  "max": [
+   0.16,
+   0.256,
+   0.136
+  ],
+  "collider": true,
+  "markers": []
+ },
+ "notebooks": {
+  "group": "eras",
+  "triangles": 188,
+  "min": [
+   -0.097,
+   0.0,
+   -0.119
+  ],
+  "max": [
+   0.097,
+   0.08,
+   0.121
+  ],
+  "collider": false,
+  "markers": []
+ },
+ "kerosene_lamp": {
+  "group": "eras",
+  "triangles": 652,
+  "min": [
+   -0.072,
+   0.0,
+   -0.072
+  ],
+  "max": [
+   0.084,
+   0.46,
+   0.072
+  ],
+  "collider": false,
+  "markers": [
+   "Marker_Light"
+  ]
+ },
+ "walking_stick": {
+  "group": "eras",
+  "triangles": 112,
+  "min": [
+   -0.012,
+   -0.002,
+   -0.012
+  ],
+  "max": [
+   0.275,
+   0.903,
+   0.012
+  ],
+  "collider": false,
+  "markers": []
+ },
+ "campaign_desk": {
+  "group": "eras",
+  "triangles": 904,
+  "min": [
+   -0.62,
+   0.002,
+   -0.345
+  ],
+  "max": [
+   0.62,
+   0.95,
+   0.345
+  ],
+  "collider": true,
+  "markers": []
+ },
+ "camp_chair": {
+  "group": "eras",
+  "triangles": 556,
+  "min": [
+   -0.24,
+   0.009,
+   -0.274
+  ],
+  "max": [
+   0.24,
+   0.85,
+   0.27
+  ],
+  "collider": true,
+  "markers": []
+ },
+ "camp_stool": {
+  "group": "eras",
+  "triangles": 104,
+  "min": [
+   -0.183,
+   -0.007,
+   -0.157
+  ],
+  "max": [
+   0.183,
+   0.45,
+   0.209
+  ],
+  "collider": true,
+  "markers": []
+ },
+ "field_chest": {
+  "group": "eras",
+  "triangles": 436,
+  "min": [
+   -0.498,
+   -0.001,
+   -0.266
+  ],
+  "max": [
+   0.498,
+   0.504,
+   0.262
+  ],
+  "collider": true,
+  "markers": []
+ },
+ "map_board": {
+  "group": "eras",
+  "triangles": 652,
+  "min": [
+   -0.55,
+   -0.006,
+   -0.178
+  ],
+  "max": [
+   0.55,
+   1.753,
+   0.515
+  ],
+  "collider": true,
+  "markers": []
+ },
+ "tin_lantern": {
+  "group": "eras",
+  "triangles": 384,
+  "min": [
+   -0.06,
+   0.0,
+   -0.058
+  ],
+  "max": [
+   0.06,
+   0.329,
+   0.058
+  ],
+  "collider": false,
+  "markers": [
+   "Marker_Light"
+  ]
+ },
+ "dispatch_case": {
+  "group": "eras",
+  "triangles": 276,
+  "min": [
+   -0.17,
+   0.0,
+   -0.135
+  ],
+  "max": [
+   0.17,
+   0.078,
+   0.12
+  ],
+  "collider": false,
+  "markers": []
+ },
+ "cigar_box": {
+  "group": "eras",
+  "triangles": 268,
+  "min": [
+   -0.12,
+   0.0,
+   -0.075
+  ],
+  "max": [
+   0.12,
+   0.201,
+   0.13
+  ],
+  "collider": false,
+  "markers": []
+ },
+ "camp_screen": {
+  "group": "eras",
+  "triangles": 564,
+  "min": [
+   -1.494,
+   0.0,
+   -0.196
+  ],
+  "max": [
+   1.494,
+   2.2,
+   0.196
+  ],
+  "collider": true,
+  "markers": []
+ },
+ "telegraph_key": {
+  "group": "eras",
+  "triangles": 160,
+  "min": [
+   -0.08,
+   0.0,
+   -0.05
+  ],
+  "max": [
+   0.08,
+   0.058,
+   0.05
+  ],
+  "collider": false,
+  "markers": []
+ },
+ "coffee_pot": {
+  "group": "eras",
+  "triangles": 414,
+  "min": [
+   -0.109,
+   0.0,
+   -0.078
+  ],
+  "max": [
+   0.233,
+   0.26,
+   0.092
+  ],
+  "collider": false,
+  "markers": []
+ },
+ "rolltop_desk": {
+  "group": "eras",
+  "triangles": 1980,
+  "min": [
+   -0.72,
+   0.0,
+   -0.4
+  ],
+  "max": [
+   0.72,
+   1.34,
+   0.42
+  ],
+  "collider": true,
+  "markers": []
+ },
+ "swivel_chair": {
+  "group": "eras",
+  "triangles": 814,
+  "min": [
+   -0.252,
+   -0.006,
+   -0.245
+  ],
+  "max": [
+   0.252,
+   0.846,
+   0.254
+  ],
+  "collider": true,
+  "markers": []
+ },
+ "ledger": {
+  "group": "eras",
+  "triangles": 380,
+  "min": [
+   -0.22,
+   -0.0,
+   -0.15
+  ],
+  "max": [
+   0.22,
+   0.049,
+   0.15
+  ],
+  "collider": false,
+  "markers": []
+ },
+ "stock_ticker": {
+  "group": "eras",
+  "triangles": 992,
+  "min": [
+   -0.2,
+   0.0,
+   -0.2
+  ],
+  "max": [
+   0.44,
+   1.17,
+   0.2
+  ],
+  "collider": true,
+  "markers": []
+ },
+ "iron_safe": {
+  "group": "eras",
+  "triangles": 570,
+  "min": [
+   -0.35,
+   -0.03,
+   -0.338
+  ],
+  "max": [
+   0.35,
+   1.05,
+   0.3
+  ],
+  "collider": true,
+  "markers": []
+ },
+ "barrister_bookcase": {
+  "group": "eras",
+  "triangles": 1308,
+  "min": [
+   -0.51,
+   0.0,
+   -0.216
+  ],
+  "max": [
+   0.51,
+   1.36,
+   0.19
+  ],
+  "collider": true,
+  "markers": []
+ },
+ "sample_barrel": {
+  "group": "eras",
+  "triangles": 572,
+  "min": [
+   -0.13,
+   0.0,
+   -0.128
+  ],
+  "max": [
+   0.13,
+   0.415,
+   0.128
+  ],
+  "collider": false,
+  "markers": []
+ },
+ "kerosene_can": {
+  "group": "eras",
+  "triangles": 216,
+  "min": [
+   -0.1,
+   0.0,
+   -0.07
+  ],
+  "max": [
+   0.125,
+   0.362,
+   0.07
+  ],
+  "collider": false,
+  "markers": []
+ },
+ "chess_table": {
+  "group": "eras",
+  "triangles": 4868,
+  "min": [
+   -0.35,
+   0.0,
+   -0.35
+  ],
+  "max": [
+   0.553,
+   0.822,
+   0.35
+  ],
+  "collider": true,
+  "markers": []
+ },
+ "slate": {
+  "group": "eras",
+  "triangles": 484,
+  "min": [
+   -0.83,
+   0.99,
+   -0.06
+  ],
+  "max": [
+   0.83,
+   2.08,
+   0.0
+  ],
+  "collider": false,
+  "markers": []
+ },
+ "card_rack": {
+  "group": "eras",
+  "triangles": 532,
+  "min": [
+   -0.31,
+   0.0,
+   -0.055
+  ],
+  "max": [
+   0.31,
+   0.149,
+   0.055
+  ],
+  "collider": false,
+  "markers": []
+ },
+ "skis": {
+  "group": "eras",
+  "triangles": 640,
+  "min": [
+   -0.219,
+   -0.001,
+   -0.144
+  ],
+  "max": [
+   0.219,
+   1.945,
+   0.248
+  ],
+  "collider": true,
+  "markers": []
+ },
+ "camp_table": {
+  "group": "eras",
+  "triangles": 1192,
+  "min": [
+   -0.6,
+   0.007,
+   -0.35
+  ],
+  "max": [
+   0.6,
+   0.785,
+   0.35
+  ],
+  "collider": true,
+  "markers": []
+ },
+ "wax_bench": {
+  "group": "eras",
+  "triangles": 476,
+  "min": [
+   -0.85,
+   -0.004,
+   -0.22
+  ],
+  "max": [
+   0.85,
+   0.949,
+   0.218
+  ],
+  "collider": true,
+  "markers": []
+ },
+ "bee_frame": {
+  "group": "eras",
+  "triangles": 388,
+  "min": [
+   -0.295,
+   1.43,
+   -0.142
+  ],
+  "max": [
+   0.295,
+   1.79,
+   0.0
+  ],
+  "collider": false,
+  "markers": []
+ },
+ "hard_case": {
+  "group": "eras",
+  "triangles": 364,
+  "min": [
+   -0.31,
+   0.0,
+   -0.25
+  ],
+  "max": [
+   0.31,
+   0.25,
+   0.23
+  ],
+  "collider": false,
+  "markers": []
+ },
+ "home_computer": {
+  "group": "eras",
+  "triangles": 2632,
+  "min": [
+   -0.24,
+   0.0,
+   -0.12
+  ],
+  "max": [
+   0.25,
+   0.38,
+   0.44
+  ],
+  "collider": false,
+  "markers": []
+ },
+ "snowboard": {
+  "group": "eras",
+  "triangles": 792,
+  "min": [
+   -0.148,
+   0.0,
+   -0.021
+  ],
+  "max": [
+   0.148,
+   1.522,
+   0.308
+  ],
+  "collider": false,
+  "markers": []
+ },
+ "shop_counter": {
+  "group": "eras",
+  "triangles": 364,
+  "min": [
+   -0.73,
+   0.0,
+   -0.3
+  ],
+  "max": [
+   0.73,
+   1.092,
+   0.4
+  ],
+  "collider": true,
+  "markers": []
+ },
+ "tool_board": {
+  "group": "eras",
+  "triangles": 1096,
+  "min": [
+   -0.6,
+   1.1,
+   -0.06
+  ],
+  "max": [
+   0.6,
+   2.0,
+   0.0
+  ],
+  "collider": false,
+  "markers": []
+ },
+ "trust_gauge": {
+  "group": "eras",
+  "triangles": 156,
+  "min": [
+   -0.07,
+   0.0,
+   -0.02
+  ],
+  "max": [
+   0.07,
+   0.1,
+   0.02
+  ],
+  "collider": false,
+  "markers": []
+ },
+ "plain_desk": {
+  "group": "eras",
+  "triangles": 264,
+  "min": [
+   -0.7,
+   0.0,
+   -0.35
+  ],
+  "max": [
+   0.7,
+   0.75,
+   0.35
+  ],
+  "collider": true,
+  "markers": []
+ },
+ "club_chair": {
+  "group": "eras",
+  "triangles": 3024,
+  "min": [
+   -0.455,
+   0.0,
+   -0.458
+  ],
+  "max": [
+   0.455,
+   0.794,
+   0.515
+  ],
+  "collider": true,
+  "markers": []
+ },
+ "bankers_lamp": {
+  "group": "eras",
+  "triangles": 344,
+  "min": [
+   -0.16,
+   0.0,
+   -0.095
+  ],
+  "max": [
+   0.16,
+   0.371,
+   0.07
+  ],
+  "collider": false,
+  "markers": [
+   "Marker_Light"
+  ]
+ },
+ "wall_sconce": {
+  "group": "eras",
+  "triangles": 304,
+  "min": [
+   -0.075,
+   -0.054,
+   -0.225
+  ],
+  "max": [
+   0.075,
+   0.205,
+   0.0
+  ],
+  "collider": false,
+  "markers": []
+ },
+ "club_screen": {
+  "group": "eras",
+  "triangles": 1840,
+  "min": [
+   -1.028,
+   0.0,
+   -0.103
+  ],
+  "max": [
+   0.926,
+   1.9,
+   0.103
+  ],
+  "collider": true,
+  "markers": []
+ },
+ "low_bookcase": {
+  "group": "eras",
+  "triangles": 802,
+  "min": [
+   -0.62,
+   0.0,
+   -0.205
+  ],
+  "max": [
+   0.62,
+   1.0,
+   0.185
+  ],
+  "collider": true,
+  "markers": []
+ },
+ "humidor": {
+  "group": "eras",
+  "triangles": 320,
+  "min": [
+   -0.204,
+   0.0,
+   -0.139
+  ],
+  "max": [
+   0.204,
+   0.179,
+   0.139
+  ],
+  "collider": true,
+  "markers": []
+ },
+ "carafe": {
+  "group": "eras",
+  "triangles": 548,
+  "min": [
+   -0.125,
+   0.0,
+   -0.125
+  ],
+  "max": [
+   0.125,
+   0.24,
+   0.125
+  ],
+  "collider": true,
+  "markers": []
+ },
+ "bible": {
+  "group": "eras",
+  "triangles": 396,
+  "min": [
+   -0.12,
+   0.0,
+   -0.215
+  ],
+  "max": [
+   0.128,
+   0.075,
+   0.155
+  ],
+  "collider": false,
+  "markers": []
+ }
+}

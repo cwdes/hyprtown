@@ -1,0 +1,302 @@
+{
+ "pine_old_a": {
+  "lods": [
+   19955,
+   3882,
+   144
+  ],
+  "height": 18.23,
+  "spread": 10.22,
+  "atlas": "pine"
+ },
+ "pine_old_b": {
+  "lods": [
+   23869,
+   4116,
+   144
+  ],
+  "height": 17.31,
+  "spread": 10.67,
+  "atlas": "pine"
+ },
+ "pine_young": {
+  "lods": [
+   11822,
+   1466,
+   62
+  ],
+  "height": 7.81,
+  "spread": 5.61,
+  "atlas": "pine"
+ },
+ "pine_bent": {
+  "lods": [
+   5616,
+   778,
+   96
+  ],
+  "height": 5.58,
+  "spread": 4.86,
+  "atlas": "pine"
+ },
+ "spruce_tall_a": {
+  "lods": [
+   10707,
+   1206,
+   76
+  ],
+  "height": 20.75,
+  "spread": 7.78,
+  "atlas": "spruce"
+ },
+ "spruce_tall_b": {
+  "lods": [
+   8600,
+   996,
+   76
+  ],
+  "height": 19.25,
+  "spread": 7.02,
+  "atlas": "spruce"
+ },
+ "spruce_mid": {
+  "lods": [
+   4117,
+   616,
+   76
+  ],
+  "height": 10.75,
+  "spread": 5.49,
+  "atlas": "spruce"
+ },
+ "spruce_small": {
+  "lods": [
+   804,
+   158,
+   76
+  ],
+  "height": 3.45,
+  "spread": 3.61,
+  "atlas": "spruce"
+ },
+ "snag": {
+  "lods": [
+   731,
+   84,
+   28
+  ],
+  "height": 11.0,
+  "spread": 2.92,
+  "atlas": null
+ },
+ "pine_broad": {
+  "lods": [
+   30649,
+   4286,
+   144
+  ],
+  "height": 14.48,
+  "spread": 13.47,
+  "atlas": "pine"
+ },
+ "pine_mound": {
+  "lods": [
+   12530,
+   2282,
+   144
+  ],
+  "height": 3.16,
+  "spread": 5.31,
+  "atlas": "pine"
+ },
+ "birch_a": {
+  "lods": [
+   9242,
+   1726,
+   120
+  ],
+  "height": 12.2,
+  "spread": 5.57,
+  "atlas": "birch"
+ },
+ "birch_b": {
+  "lods": [
+   6032,
+   1106,
+   120
+  ],
+  "height": 8.58,
+  "spread": 5.13,
+  "atlas": "birch"
+ },
+ "heather": {
+  "lods": [
+   256,
+   28,
+   0
+  ],
+  "height": 0.36,
+  "spread": 0.89,
+  "atlas": "plants"
+ },
+ "crowberry": {
+  "lods": [
+   142,
+   16,
+   0
+  ],
+  "height": 0.16,
+  "spread": 1.62,
+  "atlas": "plants"
+ },
+ "fern": {
+  "lods": [
+   132,
+   36,
+   0
+  ],
+  "height": 0.49,
+  "spread": 1.27,
+  "atlas": "plants"
+ },
+ "grass": {
+  "lods": [
+   100,
+   8,
+   0
+  ],
+  "height": 0.56,
+  "spread": 0.59,
+  "atlas": "plants"
+ },
+ "moss": {
+  "lods": [
+   98,
+   7,
+   0
+  ],
+  "height": 0.11,
+  "spread": 0.73,
+  "atlas": "plants"
+ },
+ "bilberry": {
+  "lods": [
+   44,
+   12,
+   0
+  ],
+  "height": 0.29,
+  "spread": 0.62,
+  "atlas": "plants"
+ },
+ "lingonberry": {
+  "lods": [
+   80,
+   8,
+   0
+  ],
+  "height": 0.11,
+  "spread": 0.88,
+  "atlas": "plants"
+ },
+ "dwarfbirch": {
+  "lods": [
+   224,
+   50,
+   0
+  ],
+  "height": 0.6,
+  "spread": 0.95,
+  "atlas": "plants"
+ },
+ "hairgrass": {
+  "lods": [
+   56,
+   6,
+   0
+  ],
+  "height": 0.3,
+  "spread": 0.41,
+  "atlas": "plants"
+ },
+ "sedge": {
+  "lods": [
+   52,
+   6,
+   0
+  ],
+  "height": 0.32,
+  "spread": 0.68,
+  "atlas": "plants"
+ },
+ "fireweed": {
+  "lods": [
+   24,
+   6,
+   0
+  ],
+  "height": 1.13,
+  "spread": 0.9,
+  "atlas": "plants"
+ },
+ "yarrow": {
+  "lods": [
+   10,
+   4,
+   0
+  ],
+  "height": 0.41,
+  "spread": 0.37,
+  "atlas": "plants"
+ },
+ "reindeer": {
+  "lods": [
+   98,
+   7,
+   0
+  ],
+  "height": 0.08,
+  "spread": 0.55,
+  "atlas": "ground"
+ },
+ "juniper": {
+  "lods": [
+   740,
+   138,
+   0
+  ],
+  "height": 1.68,
+  "spread": 1.2,
+  "atlas": "plants"
+ },
+ "stones": {
+  "lods": [
+   98,
+   54,
+   0
+  ],
+  "height": 0.13,
+  "spread": 1.13,
+  "atlas": "plants"
+ },
+ "litter": {
+  "lods": [
+   64,
+   8,
+   0
+  ],
+  "height": 0.04,
+  "spread": 1.38,
+  "atlas": "ground"
+ },
+ "lichen": {
+  "lods": [
+   48,
+   6,
+   0
+  ],
+  "height": 0.02,
+  "spread": 0.8,
+  "atlas": "ground"
+ }
+}

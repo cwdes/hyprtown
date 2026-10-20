@@ -1,0 +1,15 @@
+[package]
+name = "agora-browser-host"
+edition.workspace = true
+version.workspace = true
+license.workspace = true
+publish.workspace = true
+
+[[bin]]
+name = "agora-browser-host"
+path = "src/main.rs"
+
+[dependencies]
+cef = { version = "=154.5.0", default-features = false }
+agora-browser-protocol = { path = "../protocol" }
+libc = "0.2"

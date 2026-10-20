@@ -1,0 +1,11 @@
+; The world browser's GDExtension (browser/extension, built by tools/build_browser.sh into bin/, not committed).
+; The folder has a .gdignore, so the editor never lists this file and a checkout without the build loads nothing:
+; scripts/browser/browser_engine.gd loads it at run time, and only when the library is there.
+[configuration]
+entry_symbol = "gdext_rust_init"
+compatibility_minimum = 4.7
+reloadable = false
+
+[libraries]
+linux.debug.x86_64 = "res://addons/agora_browser/bin/linux/libagora_browser.so"
+linux.release.x86_64 = "res://addons/agora_browser/bin/linux/libagora_browser.so"

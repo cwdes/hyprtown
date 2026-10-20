@@ -1,0 +1,31 @@
+{
+  "_comment": "SAMPLE: an invented board for Hyprtown's offline test server. Every card and string is made up.",
+  "cards": [
+    {"id": "station-07", "kind": "place", "label": "Station 07 (sample)", "detail": "North region · 41 readings flagged",
+     "sources": [{"file": "outputs/dashboard/top_groups.csv", "row": 2}]},
+    {"id": "station-12", "kind": "place", "label": "Station 12 (sample)", "detail": "Coast region · 22 readings flagged",
+     "sources": [{"file": "outputs/dashboard/top_groups.csv", "row": 3}]},
+    {"id": "repeat-254", "kind": "pattern", "label": "25.4 mm, five days running", "detail": "The same non-zero reading repeated",
+     "sources": [{"file": "outputs/dashboard/checks.csv", "row": 3}]},
+    {"id": "reading-0203", "kind": "record", "label": "Reading 2026-02-03", "detail": "Station 07 · 25.4 mm",
+     "sources": [{"file": "findings/2026-10-01-sample-repeats.md"}]},
+    {"id": "reading-0204", "kind": "record", "label": "Reading 2026-02-04", "detail": "Station 07 · 25.4 mm",
+     "sources": [{"file": "findings/2026-10-01-sample-repeats.md"}]},
+    {"id": "network", "kind": "organization", "label": "Volunteer gauge network (sample)", "detail": "Runs stations 03, 07 and 12",
+     "sources": [{"note": "sample"}]},
+    {"id": "visit", "kind": "event", "label": "Maintenance visit (sample)", "detail": "Station 07, 2026-02-08",
+     "sources": [{"file": "docs/requests/README.txt"}]},
+    {"id": "log", "kind": "document", "label": "Station 07 log (sample)", "detail": "The gauge's own maintenance log",
+     "sources": [{"file": "docs/requests/README.txt"}]}
+  ],
+  "strings": [
+    {"from": "reading-0203", "to": "station-07", "why": "Recorded at this station", "sources": [{"file": "findings/2026-10-01-sample-repeats.md"}]},
+    {"from": "reading-0204", "to": "station-07", "why": "Recorded at this station", "sources": [{"file": "findings/2026-10-01-sample-repeats.md"}]},
+    {"from": "reading-0203", "to": "repeat-254", "why": "Matches the repeated value", "sources": [{"file": "outputs/dashboard/checks.csv", "row": 3}]},
+    {"from": "reading-0204", "to": "repeat-254", "why": "Matches the repeated value", "sources": [{"file": "outputs/dashboard/checks.csv", "row": 3}]},
+    {"from": "station-07", "to": "network", "why": "Run by this network", "sources": [{"note": "sample"}]},
+    {"from": "station-12", "to": "network", "why": "Run by this network", "sources": [{"note": "sample"}]},
+    {"from": "visit", "to": "station-07", "why": "Visited after the repeats", "sources": [{"file": "docs/requests/README.txt"}]},
+    {"from": "log", "to": "visit", "why": "Records the visit", "sources": [{"file": "docs/requests/README.txt"}]}
+  ]
+}
