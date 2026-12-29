@@ -2,12 +2,12 @@
 
 # Hyprtown
 
-**A 3D town where your AI agents live.**<br>
-Ask one in plain words. Approve it once. When the work is done, or it needs you, it walks over to tell you.
+**An interaction medium for many AI agents at once.**<br>
+Set what each agent may do, hand out jobs, and watch the agents work and pass work to each other, all in one shared, visible place instead of a stack of chat windows.
 
-[![Godot 4.7](https://img.shields.io/badge/Godot-4.7-478cbf?logo=godotengine&logoColor=white)](https://godotengine.org)
 [![Python](https://img.shields.io/badge/Python-3.12+-3776ab?logo=python&logoColor=white)](sidecar/pyproject.toml)
 [![Rust](https://img.shields.io/badge/Rust-GDExtension_+_CEF-b7410e?logo=rust&logoColor=white)](browser/)
+[![Godot 4.7](https://img.shields.io/badge/Godot-4.7-478cbf?logo=godotengine&logoColor=white)](https://godotengine.org)
 [![Blender](https://img.shields.io/badge/Blender-every_model_scripted-e87d0d?logo=blender&logoColor=white)](tools/blender/)
 [![Linux](https://img.shields.io/badge/Linux-Hyprland-1793d1?logo=linux&logoColor=white)](#platforms)
 [![MIT licence](https://img.shields.io/badge/licence-MIT-2ea44f)](LICENSE)
@@ -16,22 +16,39 @@ Ask one in plain words. Approve it once. When the work is done, or it needs you,
 
 ![The lodge at dusk, seen from the boardwalk across the water, with the falls and Genesis's cliff house on the ledge above](.github/media/hero.jpg)
 
-<p align="center"><sub>Home, the lodge, at dusk, with the falls behind it and Genesis's cliff house lit on the ledge above. Every picture and clip on this page was rendered by the game's own tools.</sub></p>
+<p align="center"><sub>Home, the lodge, at dusk, with the falls behind it and Genesis's cliff house lit on the ledge above. Every picture and clip on this page was rendered by Hyprtown's own tools.</sub></p>
 
-Hyprtown is a small 3D world, made in Godot, in which AI agents do real work on your computer. Each agent lives in its own concrete-and-glass pavilion on islands between a fjord and the open sea. You ask one in plain words; it proposes a job, you approve it once, and when the work is done or it needs you, the agent walks over to tell you. A local server (`sidecar/`) holds every record, runs the agents and enforces what each of them may do.
+Hyprtown is an interface for working with *n* active AI agents on your own computer. Each agent is a lasting record (its job, its permissions, its models and a notebook it keeps) with a body and a home in a small shared world. You ask one in plain words; it proposes a job; you approve it once; and when the work is done or it needs you, it walks over to tell you. A local server (`sidecar/`) holds every record, runs the agents and enforces what each of them may do. The world draws only what the server reports, so what you see is the real state: an agent at its desk is a job running.
 
 > [!NOTE]
 > **Status: a finished experiment.** It is published as it was left. It isn't maintained, and pull requests aren't being accepted. Fork it freely under the [MIT licence](LICENSE).
 >
 > An independent project, not made by, affiliated with or endorsed by Anthropic. Claude and Claude Code are trademarks of Anthropic.
 
+## The thesis
+
+A chat window is a good interface for one agent. It stops working at *n*. Once several agents are active, the questions that matter are about the whole system, not any one conversation: who may do what, who is working on what, who is handing what to whom, and what is waiting on you. A stack of chat threads answers none of them at a glance.
+
+Hyprtown's bet is that the answer is a **place**. Give every agent a home and a body, and make the system's state the scenery. People already know how to read a space: who's busy, who's walking where, what's piling up at the door, all without opening anything.
+
+| What you need to know | In a stack of chats | In Hyprtown |
+| --- | --- | --- |
+| **Who may do what** | Buried in prompts | A charter only you edit, set per agent and per capability on one page and enforced by the server. It also stands in the world as architecture: the Mailman's jetty and boat exist while it holds mail permissions, Genesis's radio mast while it may text your phone, an amber lamp at the door of any agent that must ask first, and a half-built islet while a new agent's draft waits for you. |
+| **Who is working on what** | Scroll back through each thread | Agents at their desks, nameplates reading "at work", the Mason's banner naming its job, and the counts written over the fjord. |
+| **Who is handing what to whom** | Invisible | Handoffs between agents follow routes declared in [`data/agent-comms-org.json`](data/agent-comms-org.json). Each is walked across the world, carrying only the fields its route declares; questions and requests go along the reporting lines. |
+| **What needs you** | One notification among many | The agent walks over and tells you, or Genesis texts your phone while you're away. Cards wait at Home, and the Work panel (J) lists what needs you, what's under way and what came back. |
+| **What changed** | A diff in a log | A report with before-and-after pictures, and Undo. |
+
+The 3D world is the medium, not the point. Godot happens to render it, but the records, permissions, jobs and routes all live in the server; the world only shows them.
+
 ## Highlights
 
-- **Agents you can see.** Each agent is a lasting record (its job, home, permissions, models and a notebook it keeps) with a body in the world. A model runs only when there is work; when it's done or stuck, the agent walks over to you.
-- **Permissions with teeth.** A capability charter, four trust levels, risk classes that always ask, a per-turn guard against prompt injection, and approvals for anything that hands over authority confirmed *outside* the game. See [How access works](#how-access-works).
-- **Real work, sandboxed.** Code changes happen in a private copy, run by your own Claude Code under bubblewrap. A judge checks each change against what you asked before it comes back to you, and what goes in by itself comes with Undo.
+- **Permissions you can set and see.** A capability charter, four trust levels, risk classes that always ask, a per-turn guard against prompt injection, and approvals for anything that hands over authority confirmed *outside* the 3D client. See [How access works](#how-access-works).
+- **Jobs, not chats.** Every request becomes one job (a goal, a short plan and its limits) that you approve once, or let run where you've allowed it. A judge checks the result against what you asked before it comes back to you.
+- **Agent-to-agent handoffs on declared routes.** Who may carry what to whom is written down; a route opens a walk, carries only its declared fields and grants nothing.
+- **Real work, sandboxed.** Code changes happen in a private copy, run by your own Claude Code under bubblewrap, and what goes in by itself comes with Undo.
 - **A world built from code.** Every model, atlas and texture in `assets/nordic/` is generated by Python scripts in Blender (`tools/blender/`). The islands, ways and interiors are laid out in GDScript (`scripts/nordic/layout.gd`) and baked.
-- **Full stack.** A Godot 4.7 client (about 99k lines of GDScript and 38 shaders), a Python asyncio WebSocket server (88 modules), a Rust GDExtension that embeds Chromium for the in-world screens, and local push-to-talk voice (faster-whisper and Kokoro).
+- **Full stack.** A Python asyncio WebSocket server (88 modules) that holds every record and enforces every permission; a Godot 4.7 client that draws it (about 99k lines of GDScript and 38 shaders); a Rust GDExtension that embeds Chromium for the in-world screens; local push-to-talk voice (faster-whisper and Kokoro).
 - **Tested.** 892 server unit tests (886 pass and 6 skip on Python 3.12) and 54 headless world test scripts.
 
 ## A look around
@@ -63,7 +80,7 @@ Hyprtown is a small 3D world, made in Godot, in which AI agents do real work on 
 </tr>
 </table>
 
-<sub>Rendered by the game's own tools (`tools/shot.gd --world --group=vista`, `tools/review_motion.sh`). The clips ran against a throwaway `--fake` server, so every number and job in them is labelled sample data. The MP4s, with sound, are in [`.github/media/`](.github/media/).</sub>
+<sub>Rendered by Hyprtown's own tools (`tools/shot.gd --world --group=vista`, `tools/review_motion.sh`). The clips ran against a throwaway `--fake` server, so every number and job in them is labelled sample data. The MP4s, with sound, are in [`.github/media/`](.github/media/).</sub>
 
 ## How access works
 
@@ -145,7 +162,7 @@ flowchart TD
     taint -->|"yes"| card
     card["A card waits for you"] --> stakes{{"Hands over authority?"}}
     stakes -->|"no"| world["You decide in the world"]
-    stakes -->|"yes"| outside["Confirmed outside the game:<br/>desktop notification · one-time page<br/>paired phone · your own key"]
+    stakes -->|"yes"| outside["Confirmed outside the client:<br/>desktop notification · one-time page<br/>paired phone · your own key"]
 
     classDef stop fill:#f6d5d5,stroke:#b04040,color:#1a1a1a
     classDef go fill:#d6efd8,stroke:#3c8a46,color:#1a1a1a
@@ -161,11 +178,11 @@ flowchart TD
 
 ### Guardrails that don't depend on the model
 
-- **Only you widen authority.** No tool a model can call writes `charter.json`, your permission settings or the list of agents. Level changes come only from the world, after an explicit confirmation, and each is logged (who, when, old → new) in `permissions_log.jsonl`. Raising anything is confirmed outside the game; lowering never needs to be.
+- **Only you widen authority.** No tool a model can call writes `charter.json`, your permission settings or the list of agents. Level changes come only from the world, after an explicit confirmation, and each is logged (who, when, old → new) in `permissions_log.jsonl`. Raising anything is confirmed outside the 3D client; lowering never needs to be.
 - **New agents are drafts.** Genesis can write up a new helper, but nothing exists until you approve that exact draft, and a drafted helper can be granted only `memory.notebook` (`delegation.may_grant`).
 - **Reading taints the turn.** Once a turn has read other people's words (an email, a web page, another agent's answer), it can no longer write its notebook or start work on its own, so a hostile email can't plant a note or kick off a job. Your next message starts a clean turn.
-- **Code can't approve itself.** Merged world code runs inside the game, so the Mason's changes are checked against an allowlist of the world's own files, and lines that name a decision (approve, grant, undo, pair, publish) or reach programs, the network or the environment are refused (`workspace.py`).
-- **Authority is confirmed out of band.** For the same reason, decisions that hand over authority are never taken from the game's own connection. They're confirmed by a desktop notification, a one-time page in your own browser, your paired phone, or a key you bind (Super+Y), which refuses any program the game started.
+- **Code can't approve itself.** Merged world code runs inside the 3D client, so the Mason's changes are checked against an allowlist of the world's own files, and lines that name a decision (approve, grant, undo, pair, publish) or reach programs, the network or the environment are refused (`workspace.py`).
+- **Authority is confirmed out of band.** For the same reason, decisions that hand over authority are never taken from the client's own connection. They're confirmed by a desktop notification, a one-time page in your own browser, your paired phone, or a key you bind (Super+Y), which refuses any program the client started.
 - **Sandboxed, checked, undoable.** Claude Code runs under bubblewrap in a private copy; a judge reads your words, the server's records and the actual change; a change that goes in by itself comes with Undo.
 - **Budgets.** Every agent has a daily dollar cap, and the ones that run tasks a daily task cap.
 
