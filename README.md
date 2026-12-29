@@ -72,15 +72,16 @@ Every agent's authority is written down in one file, [`data/charter.json`](data/
 ### The chain of command
 
 ```mermaid
+%%{init: {"flowchart": {"wrappingWidth": 320, "nodeSpacing": 24, "rankSpacing": 46}}}%%
 flowchart TD
-    you(["<b>You</b><br/>the only one who edits charter.json<br/>and sets levels on the Permissions page"])
-    genesis["<b>Genesis</b> · chief of staff<br/>reads the web · texts your phone<br/>sees who is doing what · hands out work<br/>convenes the council"]
-    mason["<b>The Mason</b><br/>changes this world's code<br/>in a sandboxed copy"]
-    mailman["<b>The Mailman</b><br/>reads, sorts and drafts<br/>your Gmail"]
-    analyst["<b>The Analyst</b><br/>one private data project<br/>read-only plus approved tasks"]
-    desks["<b>Project desks</b><br/>one coding agent<br/>per repository you register"]
-    council["<b>The council</b><br/>advises only: never acts,<br/>sends or spends"]
-    helpers["<b>New helpers</b><br/>exist only once you approve the draft<br/>may hold memory.notebook, nothing else"]
+    you(["<b>You</b><br/>edit the charter · set every level"])
+    genesis["<b>Genesis</b> · chief of staff<br/>reads the web · texts your phone<br/>hands out work · sees who's busy"]
+    mason["<b>The Mason</b><br/>this world's code,<br/>in a sandboxed copy"]
+    mailman["<b>The Mailman</b><br/>reads, sorts and<br/>drafts your Gmail"]
+    analyst["<b>The Analyst</b><br/>one private<br/>data project"]
+    desks["<b>Project desks</b><br/>one coding agent<br/>per repository"]
+    council["<b>The council</b><br/>advises only"]
+    helpers["<b>New helpers</b><br/>exist once you approve<br/>notebook only"]
 
     you ==> genesis
     genesis --> mason
@@ -128,30 +129,33 @@ You set each agent's level per capability on **Contractors → Permissions**. Ea
 ### Every action, decided
 
 ```mermaid
+%%{init: {"flowchart": {"wrappingWidth": 320, "nodeSpacing": 28, "rankSpacing": 38}}}%%
 flowchart TD
-    want["An agent wants to use a capability"] --> held{"Granted in<br/>charter.json?"}
+    want["An agent wants to act"] --> held{{"Granted in charter.json?"}}
     held -->|"no"| none["It never had the tool"]
-    held -->|"yes"| level{"Your level<br/>for this agent"}
+    held -->|"yes"| level{{"Your level for this agent"}}
     level -->|"Watch"| watch["Reads only"]
-    level -->|"Suggest"| suggest["Reads and drafts;<br/>a change becomes a suggestion"]
+    level -->|"Suggest"| suggest["Drafts; a change<br/>becomes a suggestion"]
     level -->|"Do with my OK"| card
-    level -->|"Do and tell me"| kind{"What kind<br/>of action?"}
+    level -->|"Do and tell me"| kind{{"What kind of action?"}}
     kind -->|"read or draft"| acts["Acts"]
-    kind -->|"change"| taint{"Has this turn read<br/>other people's words?<br/>mail, the web, another agent"}
-    taint -->|"no"| report["Acts, then reports to you<br/>merges come with Undo"]
-    taint -->|"yes"| card
+    kind -->|"change"| taint{{"Read other people's words<br/>this turn? (mail, web, agents)"}}
     kind -->|"send, spend, publish, delete"| card
-    card["A card waits for you"] --> stakes{"Does approving it<br/>hand over authority?"}
-    stakes -->|"no"| world["Approve or reject in the world"]
-    stakes -->|"yes"| outside["Confirmed outside the game<br/>desktop notification · one-time page in your browser<br/>paired phone · your own key"]
+    taint -->|"no"| report["Acts, then reports to you<br/>(merges come with Undo)"]
+    taint -->|"yes"| card
+    card["A card waits for you"] --> stakes{{"Hands over authority?"}}
+    stakes -->|"no"| world["You decide in the world"]
+    stakes -->|"yes"| outside["Confirmed outside the game:<br/>desktop notification · one-time page<br/>paired phone · your own key"]
 
     classDef stop fill:#f6d5d5,stroke:#b04040,color:#1a1a1a
     classDef go fill:#d6efd8,stroke:#3c8a46,color:#1a1a1a
     classDef wait fill:#fbe9c4,stroke:#b07d1a,color:#1a1a1a
+    classDef ask fill:#24292f,stroke:#8b949e,color:#ffffff
     classDef safe fill:#24292f,stroke:#f5c542,color:#ffffff,stroke-width:2px
     class none,watch stop
     class acts,report go
     class card,suggest,world wait
+    class held,level,kind,taint,stakes ask
     class outside safe
 ```
 
