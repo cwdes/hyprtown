@@ -2,54 +2,57 @@
 
 # Hyprtown
 
-**An interaction medium for many AI agents at once.**<br>
-Set what each agent may do, hand out jobs, and watch the agents work and pass work to each other, all in one shared, visible place instead of a stack of chat windows.
+**A world in place of a desktop.**<br>
+Hyprtown replaces the OS's visual layer with a living, interactive world. AI agents live in it and do your work, you talk to it by voice, the agents rebuild it on request, and real 2D screens are still there for everything else.
 
 [![Python](https://img.shields.io/badge/Python-3.12+-3776ab?logo=python&logoColor=white)](sidecar/pyproject.toml)
-[![Rust](https://img.shields.io/badge/Rust-GDExtension_+_CEF-b7410e?logo=rust&logoColor=white)](browser/)
+[![Rust](https://img.shields.io/badge/Rust-Chromium_host-b7410e?logo=rust&logoColor=white)](browser/)
 [![Godot 4.7](https://img.shields.io/badge/Godot-4.7-478cbf?logo=godotengine&logoColor=white)](https://godotengine.org)
 [![Blender](https://img.shields.io/badge/Blender-every_model_scripted-e87d0d?logo=blender&logoColor=white)](tools/blender/)
-[![Linux](https://img.shields.io/badge/Linux-Hyprland-1793d1?logo=linux&logoColor=white)](#platforms)
+[![Linux](https://img.shields.io/badge/Linux-Hyprland-1793d1?logo=linux&logoColor=white)](#requirements)
 [![MIT licence](https://img.shields.io/badge/licence-MIT-2ea44f)](LICENSE)
 
 </div>
 
 ![The lodge at dusk, seen from the boardwalk across the water, with the falls and Genesis's cliff house on the ledge above](.github/media/hero.jpg)
 
-<p align="center"><sub>Home, the lodge, at dusk, with the falls behind it and Genesis's cliff house lit on the ledge above. Every picture and clip on this page was rendered by Hyprtown's own tools.</sub></p>
-
-Hyprtown is an interface for working with *n* active AI agents on your own computer. Each agent is a lasting record (its job, its permissions, its models and a notebook it keeps) with a body and a home in a small shared world. You ask one in plain words; it proposes a job; you approve it once; and when the work is done or it needs you, it walks over to tell you. A local server (`sidecar/`) holds every record, runs the agents and enforces what each of them may do. The world draws only what the server reports, so what you see is the real state: an agent at its desk is a job running.
+<p align="center"><sub>Home, the lodge, at dusk, with Genesis's cliff house lit on the ledge above. Every picture and clip on this page was rendered by Hyprtown's own tools.</sub></p>
 
 > [!NOTE]
-> **Status: a finished experiment.** It is published as it was left. It isn't maintained, and pull requests aren't being accepted. Fork it freely under the [MIT licence](LICENSE).
->
-> An independent project, not made by, affiliated with or endorsed by Anthropic. Claude and Claude Code are trademarks of Anthropic.
+> A personal project I tinker with from time to time. Issues and pull requests are welcome. Not affiliated with Anthropic; Claude and Claude Code are trademarks of Anthropic.
 
-## The thesis
+## The idea
 
-A chat window is a good interface for one agent. It stops working at *n*. Once several agents are active, the questions that matter are about the whole system, not any one conversation: who may do what, who is working on what, who is handing what to whom, and what is waiting on you. A stack of chat threads answers none of them at a glance.
+Operating systems still draw the same fixed picture: windows, icons and a cursor, made for one person clicking through one app at a time. Once agents do much of the work, that picture hides what matters: who is doing what, what each may do, and what is waiting on you.
 
-Hyprtown's bet is that the answer is a **place**. Give every agent a home and a body, and make the system's state the scenery. People already know how to read a space: who's busy, who's walking where, what's piling up at the door, all without opening anything.
+Hyprtown swaps it for a **non-deterministic interface**: not a layout someone designed once, but a world that agents keep generating and changing as you use it.
 
-| What you need to know | In a stack of chats | In Hyprtown |
-| --- | --- | --- |
-| **Who may do what** | Buried in prompts | A charter only you edit, set per agent and per capability on one page and enforced by the server. It also stands in the world as architecture: the Mailman's jetty and boat exist while it holds mail permissions, Genesis's radio mast while it may text your phone, an amber lamp at the door of any agent that must ask first, and a half-built islet while a new agent's draft waits for you. |
-| **Who is working on what** | Scroll back through each thread | Agents at their desks, nameplates reading "at work", the Mason's banner naming its job, and the counts written over the fjord. |
-| **Who is handing what to whom** | Invisible | Handoffs between agents follow routes declared in [`data/agent-comms-org.json`](data/agent-comms-org.json). Each is walked across the world, carrying only the fields its route declares; questions and requests go along the reporting lines. |
-| **What needs you** | One notification among many | The agent walks over and tells you, or Genesis texts your phone while you're away. Cards wait at Home, and the Work panel (J) lists what needs you, what's under way and what came back. |
-| **What changed** | A diff in a log | A report with before-and-after pictures, and Undo. |
+- **A world, not windows.** Every agent has a home and a body, and the system's state is the scenery. Who's busy, who's carrying what to whom, what's waiting at your door: you can see it without opening anything.
+- **It rebuilds itself.** Ask Genesis for a new helper and it drafts one; once you approve it, it moves in. Ask for a building and the Mason designs and builds it. Changes load into the world while you're in it, with Undo.
+- **Voice first, 2D when you want it.** Hold V and talk. Walk up to a screen and it's a real browser; open one in a panel anywhere; lay your own terminals over a building's glass. Anything you'd do on a PC still fits.
 
-The 3D world is the medium, not the point. Godot happens to render it, but the records, permissions, jobs and routes all live in the server; the world only shows them.
+A local server (`sidecar/`) holds every record, runs the agents and enforces what each may do. The world draws only what the server reports, so what you see is the real state: an agent at its desk is a job running.
 
-## Highlights
+## Under the hood
 
-- **Permissions you can set and see.** A capability charter, four trust levels, risk classes that always ask, a per-turn guard against prompt injection, and approvals for anything that hands over authority confirmed *outside* the 3D client. See [How access works](#how-access-works).
-- **Jobs, not chats.** Every request becomes one job (a goal, a short plan and its limits) that you approve once, or let run where you've allowed it. A judge checks the result against what you asked before it comes back to you.
-- **Agent-to-agent handoffs on declared routes.** Who may carry what to whom is written down; a route opens a walk, carries only its declared fields and grants nothing.
-- **Real work, sandboxed.** Code changes happen in a private copy, run by your own Claude Code under bubblewrap, and what goes in by itself comes with Undo.
-- **A world built from code.** Every model, atlas and texture in `assets/nordic/` is generated by Python scripts in Blender (`tools/blender/`). The islands, ways and interiors are laid out in GDScript (`scripts/nordic/layout.gd`) and baked.
-- **Full stack.** A Python asyncio WebSocket server (88 modules) that holds every record and enforces every permission; a Godot 4.7 client that draws it (about 99k lines of GDScript and 38 shaders); a Rust GDExtension that embeds Chromium for the in-world screens; local push-to-talk voice (faster-whisper and Kokoro).
-- **Tested.** 892 server unit tests (886 pass and 6 skip on Python 3.12) and 54 headless world test scripts.
+- **Chromium inside the world.** A CEF browser host written in Rust runs as its own process. It talks to the Godot client over a socket pair (no port, no socket file) and hands its pixels over through shared memory. It drives a 100-inch office screen, an 85-inch TV with its sound placed in the room, a panel you can open anywhere (B) and full screen (F11). Browser games run at your monitor's refresh rate.
+- **A world that builds itself.** The Mason writes Blender scripts for new buildings and runs them in a bubblewrap sandbox: no network, no home folder. The models are checked as data before the merge, drafted agents can move into them, and merged changes load into the running world in place.
+- **Permissions as architecture.** One charter that only you edit: four trust levels, risk classes that always ask, a per-turn guard against prompt injection, and authority confirmed outside the 3D client. It's visible, too: the Mailman's jetty and boat exist while it holds mail permissions, Genesis's radio mast while it may text your phone, an amber lamp wherever an agent must ask first. See [How access works](#how-access-works).
+- **Jobs and handoffs.** Every request becomes one job that you approve once, and a judge checks the result against your words. Agents hand work to each other along declared routes, walking it across the world.
+- **Real work, sandboxed.** Code runs through your own Claude Code, under bubblewrap, in a private copy. Whatever goes in by itself comes with Undo.
+- **Generated from code.** Every model, atlas and texture is built by Python in Blender (about 23k lines in `tools/blender/`). The islands, ways and interiors are laid out in GDScript and baked.
+- **Local voice.** Speech recognition (faster-whisper) and agent voices (Kokoro) run on the CPU.
+- **The stack.** A Python asyncio WebSocket server (88 modules), a Godot 4.7 client (about 99k lines of GDScript and 38 shaders) and about 6k lines of Rust. 892 server unit tests (886 pass and 6 skip on Python 3.12) and 54 headless world tests.
+
+## Make it yours
+
+![The same view at dusk, in soft overcast, and in rain](.github/media/looks.jpg)
+
+<p align="center"><sub>The same place at dusk, in overcast and in rain.</sub></p>
+
+- **Ask for it.** The Mason changes the world's code, shaders, interface and buildings in a sandboxed copy. A change that passes its checks goes in with before-and-after pictures and Undo.
+- **New residents.** Genesis drafts new agents (a name, a job, permissions). Each one exists once you approve it, and moves onto a free plot or into a building the Mason made.
+- **Light, weather, quality.** Overcast or dusk; calm, changing or rain, in the **?** sheet. **F9** cycles the Fast, High and Ultra presets.
 
 ## A look around
 
@@ -57,6 +60,10 @@ The 3D world is the medium, not the point. Godot happens to render it, but the r
 <tr>
 <td width="50%" valign="top"><img src=".github/media/genesis-panel.webp" alt="Genesis's chat window growing out of its body: Ask Genesis anything, with suggestions and the agent bar below"><br><sub><b>Talk to an agent.</b> Its window grows out of its body. This one runs against the offline test model, so the replies are canned.</sub></td>
 <td width="50%" valign="top"><img src=".github/media/mason-at-work.webp" alt="The Mason striding back through its hall to its desk as a job starts"><br><sub><b>Work you can watch.</b> A sample job starts and the Mason strides back to its desk; its nameplate turns to "at work".</sub><br><br><img src=".github/media/mailman-errand.webp" alt="The camera following the Mailman out of the Post and along the lantern-lit boardwalk"><br><sub><b>Agents hand work to each other.</b> The Mailman carries a sample records delivery from the Post to the Analyst's lab.</sub></td>
+</tr>
+<tr>
+<td width="50%" valign="top"><img src=".github/media/office-screen.jpg" alt="A live web page on the office's 100-inch wall screen, seen from the desk"><br><sub><b>A real browser on the wall.</b> The office's 100-inch screen in use from the desk: Chromium, run from Rust, showing a live page.</sub></td>
+<td width="50%" valign="top"><img src=".github/media/tv.jpg" alt="The living room's TV above a low cabinet, beside the fireplace, showing a web page"><br><sub><b>And a TV.</b> The living room's 85-inch screen, with its sound placed in the room. Watch, browse or play.</sub></td>
 </tr>
 <tr>
 <td width="50%" valign="top"><img src=".github/media/walk-in.webp" alt="Walking up the boardwalk toward the lodge at dusk, the falls behind"><br><sub><b>Wind, water, mist.</b> Walking up the boardwalk toward the lodge.</sub></td>
@@ -186,9 +193,9 @@ flowchart TD
 - **Sandboxed, checked, undoable.** Claude Code runs under bubblewrap in a private copy; a judge reads your words, the server's records and the actual change; a change that goes in by itself comes with Undo.
 - **Budgets.** Every agent has a daily dollar cap, and the ones that run tasks a daily task cap.
 
-## Try it free (offline, no account)
+## Try it (offline and free)
 
-You need Git, Python 3.12 or newer, [uv](https://docs.astral.sh/uv/) and **Godot 4.7.2 Standard** on your `PATH` as `godot`, on a computer with a Vulkan GPU.
+You need Git, Python 3.12 or newer, [uv](https://docs.astral.sh/uv/), **Godot 4.7.2 Standard** on your `PATH` as `godot`, and a Vulkan GPU.
 
 ```sh
 git clone https://github.com/cwdes/hyprtown && cd hyprtown
@@ -198,82 +205,43 @@ godot --headless --path . --script tools/bake_environment.gd   # builds the worl
 AGORA_HOME=~/.hyprtown-demo AGORA_FAKE=1 godot --path .        # play; press Start on a "Not connected" card
 ```
 
-`AGORA_FAKE=1` makes the server the world starts run an offline test model: sample agents, a sample mailbox, a sample phone and a sample data project, all labelled SAMPLE, costing nothing. A separate `AGORA_HOME` keeps those sample records out of a later real setup. The first `uv run` downloads about 0.5 GB of Python packages, and the first launch compiles shaders, so the first start is slow. You can also run the server yourself in a second terminal: `AGORA_HOME=~/.hyprtown-demo uv run --project sidecar agora-sidecar --fake`.
+`AGORA_FAKE=1` runs an offline test model with sample agents, mail, phone and data, all labelled SAMPLE and free. The first start is slow: it downloads about 0.5 GB of Python packages and compiles shaders.
 
 ## Make it real
 
-Each step is optional and adds one part; [SETUP.md](SETUP.md) has the details.
+Each part is optional; [SETUP.md](SETUP.md) has the details.
 
-1. **An Anthropic API key** in your keyring, for every real conversation (Genesis, the Mailman, the council, web reading): `secret-tool store --label='Anthropic API key' service anthropic-api-key`.
-2. **Claude Code, signed in** (`claude auth login`), plus **bubblewrap** for the sandbox, for the Mason, the Analyst and project desks.
-3. **Your own Gmail app password, Telegram bot and `gh` sign-in**, for the Mailman, your phone and publishing.
-4. **The world browser** (`tools/build_browser.sh`, Linux x86_64), for the in-world screens and charts.
-5. **Voice** (`python3 tools/fetch_voice.py`), for push-to-talk.
+1. **An Anthropic API key** in your keyring, for real conversations: `secret-tool store --label='Anthropic API key' service anthropic-api-key`.
+2. **Claude Code**, signed in, and **bubblewrap**, for the Mason, the Analyst and project desks. Hyprtown never reads your Claude credentials; the sandbox binds Claude Code's own sign-in for the CLI alone.
+3. **Gmail, Telegram and `gh`**, for the Mailman, your phone and publishing.
+4. **The world browser**: `tools/build_browser.sh`.
+5. **Voice**: `python3 tools/fetch_voice.py`.
 
-Then run the server for real: press Start in the world, or install it to start at every login with `uv run --project sidecar agora-sidecar --install-login-item`.
-
-The Mason, the Analyst and project desks run your own, unmodified Claude Code under your own sign-in. Hyprtown never reads or stores your Claude credentials: it binds Claude Code's own sign-in file into the sandbox, for the CLI alone.
+Then press Start in the world, or have the server start at login: `uv run --project sidecar agora-sidecar --install-login-item`.
 
 ## The agents
 
 | Agent | What it does | Lives in |
 | --- | --- | --- |
-| **Genesis** | Chief of staff: hands work to the others, follows it up, reads the web, texts your phone, convenes the council | The cliff house |
-| **The Mason** | Changes this world's code, shaders and buildings, in a sandboxed copy, through Claude Code or the API | The Well |
-| **The Mailman** | Your Gmail (read, sort, draft, tidy-ups you approve) and your public-records requests | The Post |
-| **The Analyst** | One private data project of yours, read-only plus tasks you approve; its findings stay in its lab | The Project Lab |
+| **Genesis** | Chief of staff: hands out work, follows it up, reads the web, texts your phone, convenes the council | The cliff house |
+| **The Mason** | Changes this world's code, shaders and buildings in a sandboxed copy | The Well |
+| **The Mailman** | Your Gmail (read, sort, draft, approved tidy-ups) and public-records requests | The Post |
+| **The Analyst** | One private data project: read-only, plus tasks you approve | The Project Lab |
 | **Project desks** | One coding agent per repository you register | Their own plots |
-| **The council** | Advisory lenses that deliberate in turns, with sources and dissents | The Council Hall |
-| **The Workshop** | Not an agent: your own Claude Code sessions, in your own terminal, laid over the building's glass (Hyprland only) | The Workshop |
+| **The council** | Advisory lenses that deliberate with sources and dissents; they never act | The Council Hall |
+| **The Workshop** | Not an agent: your own Claude Code sessions in your terminal, laid over the building's glass (Hyprland) | The Workshop |
 
-Each agent is a lasting record (its job, home, permissions, models and a notebook it keeps), not a running process: a model runs only when there is work.
+The council's lenses on living people are methods drawn from public sources, not the people, who have no connection to this project; the dossiers are in `data/council/`.
 
-The council's lenses on living people (the Contrarian, the Deployer, the Toolmaker and the Test Stand) are each a method drawn from public sources, not the person; none of those people has any connection to this project. The dossiers, with their sources, are in `data/council/`.
+## Requirements
 
-## How work happens
+- **Platforms:** Linux, developed on Arch with Hyprland (Omarchy). Other Linux desktops should work (untested), apart from the Hyprland-only Workshop. Sandboxed agent work needs bubblewrap, and the world browser is Linux x86_64 only. macOS is untested; Windows is unsupported.
+- **Hardware:** a Vulkan GPU. Ultra holds 60 fps at 2560×1440 on an RX 9070 XT, and lighter presets are one key away. Voice holds about 1 GB of RAM.
+- **Disk:** about 2.5 to 3 GB, plus 0.84 GB for voice and 2.5 GB or more for the browser if you want them.
+- **Costs:** `--fake` is free. With an API key, each agent has a daily cap you can lower ($3 to $5 by default, in `data/charter.json`). Claude Code runs use your Claude plan.
 
-1. **Ask** an agent in words, in the world, by voice or by texting Genesis. It proposes one **job**: your goal, a short plan and its limits.
-2. **Approve once**, or not at all where you've let it act on its own. Code changes happen in a private copy and are checked in a sandbox.
-3. **Checked against what you asked**: a judge reads your words, the server's records and the actual change, and says pass, fail or needs you.
-4. **It comes to you** with the outcome: what it did, what it found, what changed. A change that needs your OK waits for it; one your settings allow goes in by itself, with Undo.
-
-What each agent may do at each step, and who has to confirm it, is in [How access works](#how-access-works) above.
-
-## Platforms
-
-| Platform | Status |
-| --- | --- |
-| Linux, Arch with Hyprland (Omarchy) | Developed and tested here |
-| Other Linux desktops | Should work, except the Hyprland-only parts below; untested |
-| macOS | Untested. The world and the server have macOS code paths, but the sandboxed agent work doesn't run there |
-| Windows | Unsupported |
-
-- **Linux only (bubblewrap):** every Claude Code run (the Mason on Claude Code, the Analyst, project desks), the Mason's Blender builds, and sandboxed pictures and previews (these also need Wayland). bubblewrap needs unprivileged user namespaces, which some distributions turn off.
-- **Linux x86_64 only:** the world browser, so the B panel, Home's office screen and TV, the agent screens and every in-world chart.
-- **Hyprland only:** the Workshop's terminal over the glass (foot, tmux and `hyprctl`).
-
-## Hardware and sizes
-
-- **GPU:** Vulkan, Forward+ renderer. Tuned on an AMD RX 9070 XT at 2560×1440, where the Ultra preset holds 60 fps. **F9** cycles the graphics presets (Fast, High, Ultra), so a smaller GPU can run a lighter one.
-- **CPU and memory:** voice runs on the CPU and holds about 1 GB once warmed.
-
-| On disk | Size |
-| --- | --- |
-| The repository | about 245 MB (229 MB of it the world's own models and textures) |
-| Fetched art and sound (`assets/external/`) | about 730 MB |
-| Godot's import cache (`.godot/`) | about 1 GB |
-| The server's Python environment (`sidecar/.venv`) | about 0.56 GB |
-| Voice models (optional) | about 0.84 GB |
-| The world browser's build and CEF (optional) | 2.5 GB or more |
-| **Total without the optional parts** | **about 2.5 to 3 GB** |
-
-## Costs
-
-- **`--fake`** costs nothing.
-- **With an API key**, each agent has a daily budget in `data/charter.json`, which you can lower on the Permissions page: Genesis $5, the Mason $5 (and 12 Claude Code tasks a day), the Mailman $3, the Analyst $5 (and 12 tasks). Genesis's check-ins are capped at $1 a day and your texts with it at $3. A council session is capped at $2, and the council at $6 a day.
-- **Claude Code runs** use your Claude plan's usage, shared with your own use of it, not per-token API billing.
-
-## In the world
+<details>
+<summary><b>Controls</b></summary>
 
 | Control | Action |
 | --- | --- |
@@ -290,29 +258,31 @@ What each agent may do at each step, and who has to confirm it, is in [How acces
 
 **?** has the controls, a map, and the display and sound settings.
 
+</details>
+
 ## The code
 
 ```text
-data/            charter.json (permissions), models.json, personas/, council/, projects.json, the world seed
-scripts/nordic/  the world's modules (scripts/nordic/layout.gd is its plan)
-scripts/ui/      the 2D interface: kit, shell and chrome, chat, pages/
-scripts/browser/ the world browser's screens; browser/ its Rust (GDExtension and CEF host)
-sidecar/         the Hyprtown server (the agora_sidecar package) and its tests
-tools/           bake, tests, look development, the Blender scripts that make every model (tools/blender/)
+sidecar/         the server (the agora_sidecar package) and its tests
+data/            charter.json (permissions), agent-comms-org.json (routes), personas/, council/, projects.json
+scripts/nordic/  the world's modules (layout.gd is its plan)
+scripts/ui/      the 2D interface: shell, chat, pages
+scripts/browser/ the in-world screens; browser/ the Rust CEF host and GDExtension
+tools/           bake, tests, renders, and the Blender scripts that make every model (tools/blender/)
 assets/          the world's own models, textures and fonts; assets/manifest.json lists what is fetched
 ```
 
-Runtime data (conversations, notebooks, approvals, jobs, runs, mail, browser profiles) lives in `~/.agent-agora` (or `AGORA_HOME`), never in git. Internal names still say "agora" (`agora_sidecar`, `AGORA_*`); that was the project's working name.
+Runtime data lives in `~/.agent-agora` (or `AGORA_HOME`), never in git. "Agora" was the working name, so internal names still use it. Comments cite numbered design decisions ("DECISIONS 272") from a log that isn't in this repo.
 
-Comments throughout the code cite numbered decisions ("DECISIONS 272") and design documents under `docs/`. Those point to a private design log that isn't part of this copy.
+## Contributing
+
+Pull requests are welcome. Run the tests first, and never point one at your live server or `~/.agent-agora`: use `--fake` with a throwaway `AGORA_HOME`, or `AGORA_PORT=1`.
 
 ```sh
 uv run --project sidecar python -m unittest discover -s sidecar/tests   # the server's tests
 tools/run_tests.sh                                                      # the world's tests, headless
 ```
 
-Never point a test at your live server or `~/.agent-agora`: use `--fake` with a throwaway `AGORA_HOME`, or `AGORA_PORT=1`.
-
 ## Licence
 
-MIT ([LICENSE](LICENSE)) covers the code and the assets made in this repository (the models, atlases and textures in `assets/nordic/`, which the scripts in `tools/blender/` build). The exceptions are the fonts in `assets/fonts/` (SIL OFL 1.1 and Apache 2.0, each with its licence), the third-party text recorded in `sidecar/tests/fixtures/`, and the CC0 art and sound that `tools/fetch_assets.py` downloads, which isn't in the repository. [CREDITS.md](CREDITS.md) lists every source.
+[MIT](LICENSE), for the code and for the models, atlases and textures that `tools/blender/` builds. The fonts (SIL OFL 1.1 and Apache 2.0), the third-party text in `sidecar/tests/fixtures/` and the fetched CC0 art and sound keep their own licences; [CREDITS.md](CREDITS.md) lists every source.
