@@ -25,7 +25,7 @@ Hyprtown replaces the OS's visual layer with an interactive 3D world. AI agents 
 
 The desktop metaphor assumes one operator driving one foreground app. Hand the work to *n* concurrent agents and the operator's job becomes supervision, and windows expose none of the state supervision needs: who holds what authority, what is in flight, what is blocked on you.
 
-I built Hyprtown to test the alternative: render that state as a place. Each agent has a body and a home. A running job is an agent at its desk, a handoff is a walk across the boardwalk, and whatever needs you lands at your door. You read the system the way you read a room.
+I built Hyprtown to test the alternative: render that state as a place. Partly inspired by DHH's Omarchy, where agents can control almost any part of the OS layer, Hyprtown asks the next question: if agents run the system, why is it still drawn for one person clicking? Each agent has a body and a home. A running job is an agent at its desk, a handoff is a walk across the boardwalk, and whatever needs you lands at your door. You read the system the way you read a room.
 
 The interface is also **non-deterministic**: agents generate and regenerate it at runtime, so it is never fixed at design time. Ask Genesis for a helper and it drafts one; approve it and it moves in. Ask for a building and the Mason models it and puts it up while you watch. Voice is the primary input (hold V), and 2D never goes away: walk up to a screen and it's a real browser, open one as a panel anywhere, or tile your own terminals over a building's glass.
 
