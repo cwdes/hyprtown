@@ -25,7 +25,7 @@ Hyprtown replaces the OS's visual layer with an interactive 3D world. AI agents 
 
 The desktop metaphor assumes one operator driving one foreground app. Hand the work to *n* concurrent agents and the operator's job becomes supervision, and windows expose none of the state supervision needs: who holds what authority, what is in flight, what is blocked on you.
 
-I built Hyprtown to test the alternative: render that state as a place. Partly inspired by DHH's Omarchy, where agents can control almost any part of the OS layer, Hyprtown asks the next question: if agents run the system, why is it still drawn for one person clicking?
+I built Hyprtown to test the alternative: render that state as a place. Partly inspired by [DHH](https://github.com/dhh)'s [Omarchy](https://github.com/omacom/omarchy), where agents can control almost any part of the OS layer, Hyprtown asks the next question: if agents run the system, why is it still drawn for one person clicking?
 
 Each agent has a body and a home. A running job is an agent at its desk, a handoff is a walk across the boardwalk, and whatever needs you lands at your door. You read the system the way you read a room.
 
