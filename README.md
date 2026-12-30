@@ -3,7 +3,7 @@
 # Hyprtown
 
 **A world in place of a desktop.**<br>
-Hyprtown replaces the OS's visual layer with a living, interactive world. AI agents live in it and do your work, you talk to it by voice, the agents rebuild it on request, and real 2D screens are still there for everything else.
+Hyprtown replaces the OS's visual layer with an interactive 3D world. AI agents live in it and do your work, you speak to it, they rebuild it on request, and real 2D screens remain for everything else.
 
 [![Python](https://img.shields.io/badge/Python-3.12+-3776ab?logo=python&logoColor=white)](sidecar/pyproject.toml)
 [![Rust](https://img.shields.io/badge/Rust-Chromium_host-b7410e?logo=rust&logoColor=white)](browser/)
@@ -16,70 +16,68 @@ Hyprtown replaces the OS's visual layer with a living, interactive world. AI age
 
 ![The lodge at dusk, seen from the boardwalk across the water, with the falls and Genesis's cliff house on the ledge above](.github/media/hero.jpg)
 
-<p align="center"><sub>Home, the lodge, at dusk, with Genesis's cliff house lit on the ledge above. Every picture and clip on this page was rendered by Hyprtown's own tools.</sub></p>
+<p align="center"><sub>Home, the lodge, at dusk, with Genesis's cliff house lit on the ledge above. Every image on this page is an in-engine render.</sub></p>
 
 > [!NOTE]
 > A personal project I tinker with from time to time. Issues and pull requests are welcome. Not affiliated with Anthropic; Claude and Claude Code are trademarks of Anthropic.
 
 ## The idea
 
-Operating systems still draw the same fixed picture: windows, icons and a cursor, made for one person clicking through one app at a time. Once agents do much of the work, that picture hides what matters: who is doing what, what each may do, and what is waiting on you.
+The desktop metaphor assumes one operator driving one foreground app. Hand the work to *n* concurrent agents and the operator's job becomes supervision, and windows expose none of the state supervision needs: who holds what authority, what is in flight, what is blocked on you.
 
-Hyprtown swaps it for a **non-deterministic interface**: not a layout someone designed once, but a world that agents keep generating and changing as you use it.
+I built Hyprtown to test the alternative: render that state as a place. Each agent has a body and a home. A running job is an agent at its desk, a handoff is a walk across the boardwalk, and whatever needs you lands at your door. You read the system the way you read a room.
 
-- **A world, not windows.** Every agent has a home and a body, and the system's state is the scenery. Who's busy, who's carrying what to whom, what's waiting at your door: you can see it without opening anything.
-- **It rebuilds itself.** Ask Genesis for a new helper and it drafts one; once you approve it, it moves in. Ask for a building and the Mason designs and builds it. Changes load into the world while you're in it, with Undo.
-- **Voice first, 2D when you want it.** Hold V and talk. Walk up to a screen and it's a real browser; open one in a panel anywhere; lay your own terminals over a building's glass. Anything you'd do on a PC still fits.
+The interface is also **non-deterministic**: agents generate and regenerate it at runtime, so it is never fixed at design time. Ask Genesis for a helper and it drafts one; approve it and it moves in. Ask for a building and the Mason models it and puts it up while you watch. Voice is the primary input (hold V), and 2D never goes away: walk up to a screen and it's a real browser, open one as a panel anywhere, or tile your own terminals over a building's glass.
 
-A local server (`sidecar/`) holds every record, runs the agents and enforces what each may do. The world draws only what the server reports, so what you see is the real state: an agent at its desk is a job running.
+None of it is decoration over a chat log. A local server holds every record, runs the agents and enforces their permissions, and the world renders only what that server reports. If an agent is at its desk, a job is running.
 
 ## Under the hood
 
-- **Chromium inside the world.** A CEF browser host written in Rust runs as its own process. It talks to the Godot client over a socket pair (no port, no socket file) and hands its pixels over through shared memory. It drives a 100-inch office screen, an 85-inch TV with its sound placed in the room, a panel you can open anywhere (B) and full screen (F11). Browser games run at your monitor's refresh rate.
-- **A world that builds itself.** The Mason writes Blender scripts for new buildings and runs them in a bubblewrap sandbox: no network, no home folder. The models are checked as data before the merge, drafted agents can move into them, and merged changes load into the running world in place.
-- **Permissions as architecture.** One charter that only you edit: four trust levels, risk classes that always ask, a per-turn guard against prompt injection, and authority confirmed outside the 3D client. It's visible, too: the Mailman's jetty and boat exist while it holds mail permissions, Genesis's radio mast while it may text your phone, an amber lamp wherever an agent must ask first. See [How access works](#how-access-works).
-- **Jobs and handoffs.** Every request becomes one job that you approve once, and a judge checks the result against your words. Agents hand work to each other along declared routes, walking it across the world.
-- **Real work, sandboxed.** Code runs through your own Claude Code, under bubblewrap, in a private copy. Whatever goes in by itself comes with Undo.
-- **Generated from code.** Every model, atlas and texture is built by Python in Blender (about 23k lines in `tools/blender/`). The islands, ways and interiors are laid out in GDScript and baked.
-- **Local voice.** Speech recognition (faster-whisper) and agent voices (Kokoro) run on the CPU.
-- **The stack.** A Python asyncio WebSocket server (88 modules), a Godot 4.7 client (about 99k lines of GDScript and 38 shaders) and about 6k lines of Rust. 892 server unit tests (886 pass and 6 skip on Python 3.12) and 54 headless world tests.
+- **Chromium in the world.** A Rust host runs CEF in its own process and talks to the Godot client over a socket pair inherited at launch, so there is no port to attack and no socket file to find. Frames return through shared memory and are drawn on a 100-inch office screen, an 85-inch TV with positional audio, a panel (B) or full screen (F11). Browser games run at the monitor's refresh rate, with pointer lock.
+- **A world that builds itself.** The Mason writes Blender scripts for new buildings and runs them in a bubblewrap sandbox with no network and no home directory. The output is validated as data before merge, merged changes load into the running world in place, and newly approved agents can move into what it builds.
+- **Permissions as architecture.** One charter, editable only by you, sets every agent's authority: four trust levels, risk classes that always ask, a per-turn taint guard against prompt injection, and out-of-band confirmation for anything that hands over authority. The charter is visible, too. The Mailman's jetty and boat exist only while it holds mail permissions, Genesis's radio mast only while it may text your phone, and an amber lamp burns wherever an agent must ask first. See [How access works](#how-access-works).
+- **Jobs, not chats.** Each request becomes one job, approved once, and a judge checks the result against your original words. Agents pass work along declared routes that carry only declared fields and grant nothing, and every handoff is a visible walk.
+- **Sandboxed execution.** Code runs through your own Claude Code under bubblewrap, in a private copy of the repository. Anything that lands without asking ships with Undo.
+- **Procedural assets.** Every model, atlas and texture is generated by Python in Blender (about 23k lines in `tools/blender/`); islands, paths and interiors are laid out in GDScript and baked.
+- **Local voice.** Speech recognition (faster-whisper) and agent voices (Kokoro) run locally, on the CPU.
+- **The stack.** An asyncio WebSocket server in Python (88 modules), a Godot 4.7 client (about 99k lines of GDScript and 38 shaders) and about 6k lines of Rust, covered by 892 server unit tests (886 pass and 6 skip on Python 3.12) and 54 headless world tests.
 
 ## Make it yours
 
 ![The same view at dusk, in soft overcast, and in rain](.github/media/looks.jpg)
 
-<p align="center"><sub>The same place at dusk, in overcast and in rain.</sub></p>
+<p align="center"><sub>One place, three conditions: dusk, overcast, rain.</sub></p>
 
-- **Ask for it.** The Mason changes the world's code, shaders, interface and buildings in a sandboxed copy. A change that passes its checks goes in with before-and-after pictures and Undo.
-- **New residents.** Genesis drafts new agents (a name, a job, permissions). Each one exists once you approve it, and moves onto a free plot or into a building the Mason made.
-- **Light, weather, quality.** Overcast or dusk; calm, changing or rain, in the **?** sheet. **F9** cycles the Fast, High and Ultra presets.
+- **Change it by asking.** The Mason edits the world's code, shaders, interface and buildings in a sandboxed copy. A change that passes its checks lands with before-and-after pictures and Undo.
+- **Add residents.** Genesis drafts new agents (a name, a job, permissions). Each exists only once you approve it, then settles on a free plot or in a building the Mason made.
+- **Set the conditions.** Light (overcast or dusk) and weather (calm, changing or rain) live in the **?** sheet; **F9** cycles the Fast, High and Ultra presets.
 
 ## A look around
 
 <table>
 <tr>
-<td width="50%" valign="top"><img src=".github/media/genesis-panel.webp" alt="Genesis's chat window growing out of its body: Ask Genesis anything, with suggestions and the agent bar below"><br><sub><b>Talk to an agent.</b> Its window grows out of its body. This one runs against the offline test model, so the replies are canned.</sub></td>
-<td width="50%" valign="top"><img src=".github/media/mason-at-work.webp" alt="The Mason striding back through its hall to its desk as a job starts"><br><sub><b>Work you can watch.</b> A sample job starts and the Mason strides back to its desk; its nameplate turns to "at work".</sub><br><br><img src=".github/media/mailman-errand.webp" alt="The camera following the Mailman out of the Post and along the lantern-lit boardwalk"><br><sub><b>Agents hand work to each other.</b> The Mailman carries a sample records delivery from the Post to the Analyst's lab.</sub></td>
+<td width="50%" valign="top"><img src=".github/media/genesis-panel.webp" alt="Genesis's chat window growing out of its body: Ask Genesis anything, with suggestions and the agent bar below"><br><sub><b>Talk to an agent.</b> Its window grows out of its body. (Offline test model: the replies are canned.)</sub></td>
+<td width="50%" valign="top"><img src=".github/media/mason-at-work.webp" alt="The Mason striding back through its hall to its desk as a job starts"><br><sub><b>Work is visible.</b> A sample job starts; the Mason walks back to its desk and its nameplate turns to "at work".</sub><br><br><img src=".github/media/mailman-errand.webp" alt="The camera following the Mailman out of the Post and along the lantern-lit boardwalk"><br><sub><b>Handoffs are walks.</b> The Mailman carries a sample records delivery from the Post to the Analyst's lab.</sub></td>
 </tr>
 <tr>
-<td width="50%" valign="top"><img src=".github/media/office-screen.jpg" alt="A live web page on the office's 100-inch wall screen, seen from the desk"><br><sub><b>A real browser on the wall.</b> The office's 100-inch screen in use from the desk: Chromium, run from Rust, showing a live page.</sub></td>
-<td width="50%" valign="top"><img src=".github/media/tv.jpg" alt="The living room's TV above a low cabinet, beside the fireplace, showing a web page"><br><sub><b>And a TV.</b> The living room's 85-inch screen, with its sound placed in the room. Watch, browse or play.</sub></td>
+<td width="50%" valign="top"><img src=".github/media/office-screen.jpg" alt="This repository's GitHub page on the office's 100-inch wall screen, at dusk with the lights off"><br><sub><b>A real browser on the wall.</b> The office's 100-inch screen at dusk, lights off: Chromium, hosted from Rust, rendering a live page.</sub></td>
+<td width="50%" valign="top"><img src=".github/media/tv.jpg" alt="The living room's TV above a low cabinet beside the fireplace at dusk, showing a web page"><br><sub><b>And a TV.</b> The living room's 85-inch screen, its sound positioned in the room. Watch, browse or play.</sub></td>
 </tr>
 <tr>
-<td width="50%" valign="top"><img src=".github/media/walk-in.webp" alt="Walking up the boardwalk toward the lodge at dusk, the falls behind"><br><sub><b>Wind, water, mist.</b> Walking up the boardwalk toward the lodge.</sub></td>
+<td width="50%" valign="top"><img src=".github/media/walk-in.webp" alt="Walking up the boardwalk toward the lodge at dusk, the falls behind"><br><sub><b>Wind, water, mist.</b> Walking up the boardwalk to the lodge.</sub></td>
 <td width="50%" valign="top"><img src=".github/media/town-aerial.jpg" alt="The town from above: pavilions on islands joined by boardwalks, the fjord cliff and falls behind"><br><sub><b>The town from above.</b> Pavilions on islands joined by boardwalks, with the cliff house on its ledge by the falls.</sub></td>
 </tr>
 <tr>
-<td width="50%" valign="top"><img src=".github/media/sky-display.jpg" alt="The Post at dusk with the sky display over the fjord: 11 to read, 0 at work, 0 waiting for you"><br><sub><b>The sky display.</b> Mail, work under way and what waits for you, written over the fjord (sample numbers).</sub></td>
-<td width="50%" valign="top"><img src=".github/media/masons-hall.jpg" alt="The Mason standing in its long glass hall under the cliff"><br><sub><b>The Well.</b> The Mason's hall. Its banner says what it is working on.</sub></td>
+<td width="50%" valign="top"><img src=".github/media/sky-display.jpg" alt="The Post at dusk with the sky display over the fjord: 11 to read, 0 at work, 0 waiting for you"><br><sub><b>The sky display.</b> Unread mail, work in flight and what waits on you, written over the fjord (sample numbers).</sub></td>
+<td width="50%" valign="top"><img src=".github/media/masons-hall.jpg" alt="The Mason standing in its long glass hall under the cliff"><br><sub><b>The Well.</b> The Mason's hall; its banner names the current job.</sub></td>
 </tr>
 <tr>
-<td width="50%" valign="top"><img src=".github/media/masons-map.jpg" alt="A miniature of the whole town on a table inside the Mason's hall"><br><sub><b>The Mason's map.</b> A miniature of the whole world, inside the hall of the agent that changes it.</sub></td>
-<td width="50%" valign="top"><img src=".github/media/council-hall.jpg" alt="A round table under a ring chandelier in a colonnaded hall"><br><sub><b>The Council Hall.</b> Advisory lenses deliberate here in turns, with sources and dissents. They never act.</sub></td>
+<td width="50%" valign="top"><img src=".github/media/masons-map.jpg" alt="A miniature of the whole town on a table inside the Mason's hall"><br><sub><b>The Mason's map.</b> A miniature of the whole world, kept by the agent that changes it.</sub></td>
+<td width="50%" valign="top"><img src=".github/media/council-hall.jpg" alt="Five council members seated at a round table under a ring chandelier, the owner's chair empty in the foreground"><br><sub><b>The Council Hall.</b> Five advisory lenses seated for a sample session; the empty chair at the head is yours. They deliberate with sources and dissents, and never act.</sub></td>
 </tr>
 <tr>
-<td width="50%" valign="top"><img src=".github/media/mailman-sorting.jpg" alt="The Mailman at the post table sorting a sample mailbox: 3 important, 8 can wait, 41 promotions"><br><sub><b>The Post.</b> The Mailman sorts the offline sample mailbox.</sub></td>
-<td width="50%" valign="top"><img src=".github/media/lodge-deck.jpg" alt="The lodge's lit glass corner on its deck, with the Mason's hall across the water"><br><sub><b>Home.</b> The lodge's deck, where whatever needs you lands.</sub></td>
+<td width="50%" valign="top"><img src=".github/media/mailman-sorting.jpg" alt="The Mailman at the post table sorting a sample mailbox: 3 important, 8 can wait, 41 promotions"><br><sub><b>The Post.</b> The Mailman triages the offline sample mailbox.</sub></td>
+<td width="50%" valign="top"><img src=".github/media/lodge-deck.jpg" alt="The lodge's lit glass corner on its deck, with the Mason's hall across the water"><br><sub><b>Home.</b> The lodge's deck, where anything that needs you arrives.</sub></td>
 </tr>
 <tr>
 <td width="50%" valign="top"><img src=".github/media/the-post.jpg" alt="The jetty's end at dusk, the Post lit on the right and the lodge across the water"><br><sub><b>The jetty.</b> The Post on its skerry, the lodge beyond.</sub></td>
@@ -87,11 +85,11 @@ A local server (`sidecar/`) holds every record, runs the agents and enforces wha
 </tr>
 </table>
 
-<sub>Rendered by Hyprtown's own tools (`tools/shot.gd --world --group=vista`, `tools/review_motion.sh`). The clips ran against a throwaway `--fake` server, so every number and job in them is labelled sample data. The MP4s, with sound, are in [`.github/media/`](.github/media/).</sub>
+<sub>Rendered in-engine by Hyprtown's own capture tools (`tools/shot.gd`, `tools/screen_hd.gd`, `tools/review_motion.sh`). Every job, number and council session shown is sample data from an offline server, labelled as such in the world. The MP4s, with sound, are in [`.github/media/`](.github/media/).</sub>
 
 ## How access works
 
-Every agent's authority is written down in one file, [`data/charter.json`](data/charter.json), that only you edit. The server gives an agent a tool only if the charter grants it the capability behind it, so a model never even sees a tool it doesn't hold. Enforcement lives in [`sidecar/agora_sidecar/charter.py`](sidecar/agora_sidecar/charter.py), not in a prompt.
+Every agent's authority lives in one file, [`data/charter.json`](data/charter.json), and only you edit it. The server hands a model a tool only if the charter grants the capability behind it, so a model never sees a tool it doesn't hold. Enforcement is code in [`sidecar/agora_sidecar/charter.py`](sidecar/agora_sidecar/charter.py), not a prompt.
 
 ### The chain of command
 
@@ -125,7 +123,7 @@ flowchart TD
     class council,helpers advisory
 ```
 
-Lines are reporting lines: requests for help go up the chart to Genesis, and only Genesis texts your phone. **A line grants nothing.** Genesis runs the place, but it can't read your mail (only the headers of today's important mail), change code or open your data project; it can only ask the agents who can. Each agent's power is its own grants, nothing else:
+Edges are reporting lines: requests go up to Genesis, and only Genesis texts your phone. **A line grants nothing.** Genesis runs the place but can't read your mail (only the headers of today's important mail), change code or open your data project; it can only ask the agents who can. An agent's power is exactly its own grants:
 
 | Agent | Reports to | Holds by default, at *Do and tell me* | Always asks you | Daily cap |
 | --- | --- | --- | --- | --- |
@@ -138,7 +136,7 @@ Lines are reporting lines: requests for help go up the chart to Genesis, and onl
 
 ### What each level allows
 
-You set each agent's level per capability on **Contractors → Permissions**. Each capability carries a risk, and the two together decide what happens (`resolve_level()` in `charter.py`):
+You set each agent's level per capability under **Contractors → Permissions**. The level and the capability's risk class together determine the outcome (`resolve_level()` in `charter.py`):
 
 | Your level | Reads | Drafts | Changes | Sends, spends, publishes, deletes |
 | --- | :-: | :-: | :-: | :-: |
@@ -185,13 +183,13 @@ flowchart TD
 
 ### Guardrails that don't depend on the model
 
-- **Only you widen authority.** No tool a model can call writes `charter.json`, your permission settings or the list of agents. Level changes come only from the world, after an explicit confirmation, and each is logged (who, when, old → new) in `permissions_log.jsonl`. Raising anything is confirmed outside the 3D client; lowering never needs to be.
-- **New agents are drafts.** Genesis can write up a new helper, but nothing exists until you approve that exact draft, and a drafted helper can be granted only `memory.notebook` (`delegation.may_grant`).
-- **Reading taints the turn.** Once a turn has read other people's words (an email, a web page, another agent's answer), it can no longer write its notebook or start work on its own, so a hostile email can't plant a note or kick off a job. Your next message starts a clean turn.
-- **Code can't approve itself.** Merged world code runs inside the 3D client, so the Mason's changes are checked against an allowlist of the world's own files, and lines that name a decision (approve, grant, undo, pair, publish) or reach programs, the network or the environment are refused (`workspace.py`).
-- **Authority is confirmed out of band.** For the same reason, decisions that hand over authority are never taken from the client's own connection. They're confirmed by a desktop notification, a one-time page in your own browser, your paired phone, or a key you bind (Super+Y), which refuses any program the client started.
-- **Sandboxed, checked, undoable.** Claude Code runs under bubblewrap in a private copy; a judge reads your words, the server's records and the actual change; a change that goes in by itself comes with Undo.
-- **Budgets.** Every agent has a daily dollar cap, and the ones that run tasks a daily task cap.
+- **Only you widen authority.** No model-callable tool writes `charter.json`, your permission settings or the agent roster. Level changes come only from the world, after explicit confirmation, and each is logged (who, when, old → new) in `permissions_log.jsonl`. Raising a level is confirmed outside the 3D client; lowering one never needs to be.
+- **New agents are drafts.** Genesis can propose a helper, but nothing exists until you approve that exact draft, and a draft may be granted only `memory.notebook` (`delegation.may_grant`).
+- **Reading taints the turn.** Once a turn has read other people's words (an email, a web page, another agent's reply), it can no longer write its notebook or start work on its own. A hostile email can neither plant a note nor launch a job, and your next message starts a clean turn.
+- **Code can't approve itself.** Merged world code runs inside the client, so the Mason's changes are confined to an allowlist of the world's own files, and lines that name a decision (approve, grant, undo, pair, publish) or reach programs, the network or the environment are refused (`workspace.py`).
+- **Authority is confirmed out of band.** Decisions that hand over authority are never taken over the client's own connection. They're confirmed by a desktop notification, a one-time page in your own browser, your paired phone, or a key you bind (Super+Y) that refuses any process the client started.
+- **Sandboxed, judged, undoable.** Claude Code runs under bubblewrap in a private copy; a judge reads your words, the server's records and the actual diff; anything that lands on its own comes with Undo.
+- **Budgets.** Every agent has a daily dollar cap; agents that run tasks also have a daily task cap.
 
 ## Try it (offline and free)
 
